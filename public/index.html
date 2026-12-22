@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prestige Operations Hub</title><style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;font:14px "Segoe UI",system-ui,sans-serif;background:#f1f4f9;color:#0f1b2d}
+button,input,select{font:inherit}
+.bar{display:flex;align-items:center;gap:18px;padding:0 18px;background:#0b1f4d;color:#fff;flex:none;flex-wrap:wrap}
+.bar h1{font-size:16px;margin:0;padding:12px 0;letter-spacing:.3px;white-space:nowrap}
+.tabs{display:flex;gap:4px;align-self:flex-end}
+.tabs button{border:0;cursor:pointer;font-weight:600;padding:11px 22px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.12);color:#dbe4ff}
+.tabs button:hover{background:rgba(255,255,255,.22)}.tabs button.on{background:#f1f4f9;color:#1f3a8a}
+.acct{margin-left:auto;display:flex;align-items:center;gap:8px;padding:8px 0}
+.btn{border:0;border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:#c7d3f5;border:1px solid rgba(255,255,255,.28)}.btn.ghost:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn.pri{background:#3b6cf6;color:#fff}.btn.pri:hover{background:#2f5be0}.btn.pri:disabled{background:#9db1e8;cursor:default}
+.btn.sec{background:#e8edf7;color:#1f3a8a}.btn.sec:hover{background:#dbe3f3}
+.who{font-size:12.5px;color:#c7d3f5;white-space:nowrap}.who b{color:#fff}
+.stage{flex:1;position:relative;min-height:0}.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}.stage iframe.on{display:block}
+.ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b6b82}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0b1f4d;color:#fff;padding:10px 18px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:50;font-size:13px;display:none}
+/* modal + drawer */
+.veil{position:fixed;inset:0;background:rgba(11,31,77,.45);z-index:20;display:none}.veil.on{display:block}
+.modal{position:fixed;left:50%;top:14vh;transform:translateX(-50%);width:min(380px,92vw);background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.3);z-index:40;padding:24px;display:none}
+.modal.on{display:block}.modal h2{margin:0 0 4px;font-size:18px}.modal p.s{margin:0 0 16px;color:#5b6b82;font-size:13px}
+label.f{display:block;font-size:12px;font-weight:600;color:#33415c;margin:12px 0 5px}
+input.t{width:100%;padding:9px 11px;border:1px solid #cdd6e6;border-radius:8px}input.t:focus{outline:2px solid #3b6cf6;border-color:transparent}
+.err{background:#fdecea;color:#a3261b;border-radius:8px;padding:9px 11px;font-size:13px;margin-top:12px;display:none}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:#fff;z-index:30;box-shadow:-10px 0 40px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column}
+.drawer.on{transform:none}.dh{padding:18px 22px;border-bottom:1px solid #e6ebf3;display:flex;align-items:flex-start;gap:12px}
+.dh h2{margin:0;font-size:18px}.dh small{color:#5b6b82}.x{margin-left:auto;background:none;border:0;font-size:22px;cursor:pointer;color:#5b6b82;line-height:1}
+.db{padding:18px 22px;overflow:auto;flex:1}
+.drop{border:2px dashed #b8c6e3;border-radius:12px;padding:22px;text-align:center;color:#33415c;cursor:pointer;background:#f7f9fd}
+.drop.hov{border-color:#3b6cf6;background:#eef3ff}.drop b{color:#1f3a8a}.drop .fn{margin-top:8px;font-weight:600;color:#0f1b2d;word-break:break-all}
+.modes{margin:14px 0 4px;display:grid;gap:8px}.modes label{display:flex;gap:10px;align-items:flex-start;border:1px solid #dfe5f0;border-radius:10px;padding:10px 12px;cursor:pointer}
+.modes label:has(input:checked){border-color:#3b6cf6;background:#f3f6ff}.modes small{display:block;color:#5b6b82;margin-top:2px}
+.res{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13px;display:none}.res.ok{background:#e9f7ef;color:#155d38}.res.bad{background:#fdecea;color:#8c2016}
+.res ul{margin:6px 0 0;padding-left:18px}.res li{margin:3px 0}.res .w{color:#8a5a00}
+h3.sub{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#5b6b82;margin:22px 0 8px}
+.sheets{font-size:12.5px;color:#33415c;border:1px solid #e6ebf3;border-radius:10px;overflow:hidden}.sheets div{padding:7px 12px;border-top:1px solid #eef1f6}.sheets div:first-child{border:0}
+.sheets b{color:#0f1b2d}.sheets i{color:#5b6b82;font-style:normal}
+.hist{font-size:12.5px}.hist div{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #eef1f6}.hist div:first-child{border:0}.hist span{flex:1;color:#33415c}
+.hist button{font-size:12px;padding:4px 10px}
+.meta{font-size:12.5px;color:#33415c;background:#f5f7fb;border-radius:10px;padding:10px 12px;margin-bottom:14px}
+a.lnk{color:#2f5be0;font-weight:600;text-decoration:none;cursor:pointer}a.lnk:hover{text-decoration:underline}
+.utable{width:100%;border-collapse:collapse;font-size:12.5px}
+.utable th{text-align:left;color:#5b6b82;font-weight:600;padding:6px 8px;border-bottom:1px solid #e6ebf3;white-space:nowrap}
+.utable td{padding:9px 8px;border-bottom:1px solid #eef1f6;vertical-align:middle}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.badge.admin{background:#eef2ff;color:#3730a3}.badge.backoffice{background:#e8edf7;color:#1f3a8a}.badge.off{background:#fdecea;color:#a3261b}
+.ok-txt{color:#2e9e6b;font-weight:600}
+.rowbtns{display:flex;gap:6px;flex-wrap:wrap}.rowbtns button{font-size:11.5px;padding:4px 10px}
+.pwrap{display:flex;gap:8px;align-items:stretch}.pwrap input{flex:1}.pwrap button{white-space:nowrap}
+.hide-f{display:none}
+@media(max-width:700px){.tabs button{padding:10px 12px}.bar h1{padding:8px 0 0}.who{display:none}.acct{width:100%;justify-content:flex-end;padding-top:0}}
+</style></head><body>
+<div class="bar"><h1>Prestige Operations Hub</h1><div class="tabs" id="tabs"></div>
+ <div class="acct" id="acct"></div></div>
+<div class="stage" id="stage"><div class="ld" id="ld">Loading…</div></div>
+<div class="toast" id="toast"></div>
+
+<div class="veil" id="veil"></div>
+<form class="modal" id="login" autocomplete="on">
+ <h2>Back-office sign in</h2><p class="s">Only staff who upload raw data need to sign in. Everyone can view the dashboards.</p>
+ <label class="f" for="lu">Login ID</label><input class="t" id="lu" name="username" autocomplete="username" required>
+ <label class="f" for="lp">Password</label><input class="t" id="lp" name="password" type="password" autocomplete="current-password" required>
+ <div class="err" id="lerr"></div>
+ <div class="row"><button type="button" class="btn sec" id="lcancel">Cancel</button><button class="btn pri" id="lgo">Sign in</button></div>
+</form>
+
+<form class="modal" id="userModal" autocomplete="off" style="top:10vh;width:min(420px,92vw)">
+ <h2 id="umTitle">Add back-office user</h2><p class="s" id="umSub">They'll use this username and password to sign in.</p>
+ <div id="umNameRow"><label class="f" for="umName">Full name</label><input class="t" id="umName" autocomplete="off"></div>
+ <div id="umUserRow"><label class="f" for="umUsername">Login ID</label><input class="t" id="umUsername" autocomplete="off" placeholder="letters, digits, . _ - @"></div>
+ <div id="umRoleRow"><label class="f" for="umRole">Role</label>
+  <select class="t" id="umRole"><option value="backoffice">Back office – can upload raw data</option><option value="admin">Admin – can also manage users</option></select>
+ </div>
+ <label class="f" id="umPassLabel" for="umPass">Temporary password</label>
+ <div class="pwrap"><input class="t" id="umPass" type="password" autocomplete="new-password"><button type="button" class="btn sec" id="umGen">Generate</button><button type="button" class="btn sec" id="umToggle">Show</button></div>
+ <label class="f" for="umPass2">Repeat password</label><input class="t" id="umPass2" type="password" autocomplete="new-password">
+ <p style="font-size:12px;color:#5b6b82;margin:8px 0 0">At least 8 characters.</p>
+ <div class="err" id="umErr"></div>
+ <div class="row"><button type="button" class="btn sec" id="umCancel">Cancel</button><button class="btn pri" id="umGo">Create user</button></div>
+</form>
+
+<form class="modal" id="pwModal" autocomplete="off" style="top:12vh;width:min(420px,92vw)">
+ <h2>Change my password</h2><p class="s">You will stay signed in on this device with the new password.</p>
+ <label class="f" for="pwCur">Current password</label><input class="t" id="pwCur" type="password" autocomplete="current-password">
+ <label class="f" for="pwNew">New password</label><input class="t" id="pwNew" type="password" autocomplete="new-password">
+ <label class="f" for="pwNew2">Repeat new password</label><input class="t" id="pwNew2" type="password" autocomplete="new-password">
+ <p style="font-size:12px;color:#5b6b82;margin:8px 0 0">At least 8 characters.</p>
+ <div class="err" id="pwErr"></div>
+ <div class="row"><button type="button" class="btn sec" id="pwCancel">Cancel</button><button class="btn pri" id="pwGo">Change password</button></div>
+</form>
+
+<aside class="drawer" id="usersDrawer" aria-label="Manage users">
+ <div class="dh"><div><h2>Manage users</h2><small>Who can sign in and upload raw data</small></div><button class="x" id="udclose" aria-label="Close">×</button></div>
+ <div class="db">
+  <div class="row" style="justify-content:flex-start;margin:0 0 16px"><button class="btn pri" id="addUserBtn">+ Add user</button></div>
+  <table class="utable"><thead><tr><th>Name / username</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody id="utbody"></tbody></table>
+ </div>
+</aside>
+
+<aside class="drawer" id="drawer" aria-label="Upload raw data">
+ <div class="dh"><div><h2 id="dtitle">Upload raw data</h2><small id="dsub"></small></div><button class="x" id="dclose" aria-label="Close">×</button></div>
+ <div class="db">
+  <div class="meta" id="dmeta"></div>
+  <div class="drop" id="drop" tabindex="0"><div>Drag your Excel file here or <b>browse</b></div><small>.xlsx or .csv, up to 40 MB</small><div class="fn" id="fname"></div>
+   <input type="file" id="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden></div>
+  <div class="modes">
+   <label><input type="radio" name="mode" value="merge" checked><span><b>Add / update months in this file</b><small>Months in your file replace the same months on the dashboard; other months stay as they are. Store lists are added to or updated.</small></span></label>
+   <label><input type="radio" name="mode" value="replace"><span><b>Replace everything in the sheets I upload</b><small>Use for a full re-load or to delete rows. Sheets not in your file are left unchanged.</small></span></label>
+  </div>
+  <div class="row" style="justify-content:flex-start"><button class="btn pri" id="upload" disabled>Upload &amp; update dashboard</button><button class="btn sec" id="check" disabled>Check file only</button></div>
+  <div class="res" id="res"></div>
+  <h3 class="sub">Expected sheets</h3>
+  <div class="sheets" id="sheets"></div>
+  <p style="font-size:12.5px;color:#5b6b82;margin:8px 0 0"><a class="lnk" id="export">Download current data as Excel</a> to use as your template. Column names may differ slightly; extra columns and title rows are ignored.</p>
+  <h3 class="sub">Previous versions</h3>
+  <div class="hist" id="hist"><span style="color:#5b6b82">No uploads yet.</span></div>
+ </div>
+</aside>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SHEETS={
+ inventory:[['Stores','Store #, Store Name, District Manager'],['Variances','Month, Store #, Product, IMEI / Serial, Comment, Outcome, Status, Loss $, Value $'],['Period (optional)','First Month, Last Month, Year']],
+ banking:[['Stores','Store #, Store Name, District Manager'],['Cash','Month, Store #, Expected Cash, Expenses, Actual Cash, Bank Deposit, Net Variance, Comment'],['Card','Month, Store #, Debit, Credit, Bank (Total & Difference optional)'],
+  ['Cash Variances','Date, Store #, Amount, Comment, Category, Resolution, Group #'],['Offset Groups (optional)','Group #, Store #, Start Date, End Date, Net, Gross'],['BreadPay','Month, Store #, Invoices, Funded Sales, Bank, Ceva Expected, Ceva Received'],
+  ['BreadPay Exceptions / Returns','Date, Store #, Total, Bank, Difference'],['Progressive','Month, Store #, Invoices, Lease Sales, Returns, Refunds $, Direct Fulfilment Orders/$'],['Progressive Deposits','Month, Invoices, Lease Sales, Bank Deposits'],['Progressive Items','Date, Store #, Amount, Comment']],
+ payroll:[['Employee Punches','Store, Employee, Job Title, Date, Scheduled In/Out, Store Open/Close, Actual In/Out, Hours Scheduled/Worked, Overtime Hours, Break Minutes, review columns'],['Store Coverage (optional)','Calculated from punches when not supplied'],['Store Hours','Store Name, Monday … Sunday']],
+ reporting:[['Sales','Location, Employee ID, Employee Name, Month, Gross Adds, Upgrades, Accessories, District Manager (Year optional)']]};
+const TKEY='hub_token';let TOK=null;try{TOK=sessionStorage.getItem(TKEY)}catch(e){}
+let TABS=[],USER=null,cur=null,file=null,busy=false;const frames={},ver={};
+function setTok(t){TOK=t||null;try{t?sessionStorage.setItem(TKEY,t):sessionStorage.removeItem(TKEY)}catch(e){}}
+
+function toast(t,ms=3500){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms)}
+async function api(path,opt={}){opt.headers=Object.assign({},opt.headers||{});if(TOK)opt.headers.Authorization='Bearer '+TOK;
+ const r=await fetch(path,opt);let j={};try{j=await r.json()}catch(e){}
+ if(r.status===401&&USER&&!path.endsWith('/login')){setTok(null);USER=null;drawAcct();closeAll();toast('Your session has ended. Please sign in again.')}
+ return {ok:r.ok,status:r.status,j}}
+
+/* ---------- tabs + frames ---------- */
+function drawTabs(){$('tabs').innerHTML=TABS.map(t=>`<button data-id="${t.id}" class="${t.id===cur?'on':''}">${esc(t.label)}</button>`).join('')}
+function load(id){const t=TABS.find(x=>x.id===id);let f=frames[id];
+ if(!f){f=document.createElement('iframe');f.title=t.label;$('stage').appendChild(f);frames[id]=f}
+ f.src='/view/'+id+'?v='+t.version;ver[id]=t.version}
+function show(id,push){if(!TABS.some(t=>t.id===id))id=TABS[0].id;cur=id;drawTabs();
+ if(!frames[id]||ver[id]!==TABS.find(t=>t.id===id).version)load(id);
+ Object.entries(frames).forEach(([k,f])=>f.classList.toggle('on',k===id));$('ld').style.display='none';
+ try{if(push)history.replaceState(null,'','#'+id)}catch(e){}
+ const w=frames[id].contentWindow;if(w)setTimeout(()=>w.dispatchEvent(new Event('resize')),50);
+ if($('drawer').classList.contains('on'))fillDrawer()}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,true)};
+
+/* ---------- account ---------- */
+function drawAcct(){$('acct').innerHTML=USER?`<button class="btn pri" id="openUp">⬆ Upload raw data</button>`+
+ (USER.role==='admin'?`<button class="btn ghost" id="openUsers">👤 Manage users</button>`:'')+
+ (USER.envAdmin?'':`<button class="btn ghost" id="openPw">🔑 Change my password</button>`)+
+ `<span class="who">Signed in as <b>${esc(USER.name||USER.username)}</b></span><button class="btn ghost" id="lo">Sign out</button>`
+ :`<button class="btn ghost" id="openLogin">Back-office sign in</button>`;
+ if(USER){$('openUp').onclick=openDrawer;if(USER.role==='admin')$('openUsers').onclick=openUsersDrawer;if($('openPw'))$('openPw').onclick=openPwModal;$('lo').onclick=logout}
+ else $('openLogin').onclick=openLogin}
+function openLogin(){$('veil').classList.add('on');$('login').classList.add('on');$('lerr').style.display='none';$('lp').value='';setTimeout(()=>$('lu').focus(),30)}
+function anyPanelOpen(){return['login','drawer','usersDrawer','userModal','pwModal'].some(id=>$(id).classList.contains('on'))}
+function hideVeilIfNone(){if(!anyPanelOpen())$('veil').classList.remove('on')}
+function closeAll(){$('login').classList.remove('on');closeDrawer();closeUsersDrawer();closeUserModal();closePwModal()}
+$('lcancel').onclick=closeAll;$('veil').onclick=closeAll;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('login').onsubmit=async e=>{e.preventDefault();$('lgo').disabled=true;
+ const r=await api('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('lu').value,password:$('lp').value})});
+ $('lgo').disabled=false;$('lp').value='';
+ if(!r.ok){$('lerr').textContent=r.j.error||'Sign in failed.';$('lerr').style.display='block';return}
+ setTok(r.j.token);USER=r.j.user;closeAll();drawAcct();refreshStatus(true);toast('Signed in. Use “Upload raw data” to update a dashboard.')};
+async function logout(){await api('/api/logout',{method:'POST'});setTok(null);USER=null;closeAll();drawAcct();refreshStatus(true);toast('Signed out.')}
+
+/* ---------- change my own password ---------- */
+function openPwModal(){['pwCur','pwNew','pwNew2'].forEach(id=>$(id).value='');$('pwErr').style.display='none';$('veil').classList.add('on');$('pwModal').classList.add('on');setTimeout(()=>$('pwCur').focus(),30)}
+function closePwModal(){$('pwModal').classList.remove('on');hideVeilIfNone()}
+$('pwCancel').onclick=closeAll;
+$('pwModal').onsubmit=async e=>{e.preventDefault();
+ if($('pwNew').value!==$('pwNew2').value){$('pwErr').textContent='The new passwords do not match.';$('pwErr').style.display='block';return}
+ $('pwGo').disabled=true;
+ const r=await api('/api/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({current:$('pwCur').value,next:$('pwNew').value})});
+ $('pwGo').disabled=false;
+ if(!r.ok){$('pwErr').textContent=r.j.error||'Could not change the password.';$('pwErr').style.display='block';return}
+ setTok(r.j.token);closePwModal();toast('Your password was changed.')};
+
+/* ---------- upload drawer ---------- */
+function openDrawer(){$('veil').classList.add('on');$('drawer').classList.add('on');fillDrawer()}
+function closeDrawer(){$('drawer').classList.remove('on');hideVeilIfNone()}
+$('dclose').onclick=closeAll;
+
+/* ---------- manage users ---------- */
+function openUsersDrawer(){$('veil').classList.add('on');$('usersDrawer').classList.add('on');loadUsersList()}
+function closeUsersDrawer(){$('usersDrawer').classList.remove('on');hideVeilIfNone()}
+$('udclose').onclick=closeAll;
+async function loadUsersList(){const r=await api('/api/users');
+ if(!r.ok){$('utbody').innerHTML=`<tr><td colspan="4">${esc(r.j.error||'Could not load users.')}</td></tr>`;return}
+ $('utbody').innerHTML=r.j.users.map(u=>`<tr>
+  <td>${esc(u.name||u.username)}<br><small style="color:#5b6b82">${esc(u.username)}</small></td>
+  <td><span class="badge ${u.role}">${u.role==='admin'?'Admin':'Back office'}</span></td>
+  <td>${u.disabled?'<span class="badge off">Disabled</span>':'<span class="ok-txt">Active</span>'}</td>
+  <td class="rowbtns">
+   <button class="btn sec" data-reset="${esc(u.username)}">Reset password</button>
+   <button class="btn sec" data-toggle="${esc(u.username)}" data-next="${u.disabled?'0':'1'}">${u.disabled?'Enable':'Disable'}</button>
+   <button class="btn sec" data-role="${esc(u.username)}" data-next="${u.role==='admin'?'backoffice':'admin'}">${u.role==='admin'?'Make back office':'Make admin'}</button>
+   <button class="btn ghost" data-remove="${esc(u.username)}" style="color:#a3261b;border-color:#f3c9c4">Remove</button>
+  </td></tr>`).join('')||'<tr><td colspan="4" style="color:#5b6b82">No users.</td></tr>'}
+$('addUserBtn').onclick=()=>openUserModal('add');
+$('utbody').onclick=async e=>{const t=e.target;if(!t.dataset)return;
+ if(t.dataset.reset){openUserModal('reset',t.dataset.reset);return}
+ if(t.dataset.toggle){const disabled=t.dataset.next==='1';
+  const r=await api('/api/users/'+encodeURIComponent(t.dataset.toggle)+'/disabled',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({disabled})});
+  if(!r.ok){toast(r.j.error||'Failed.');return}loadUsersList();toast(disabled?'User disabled.':'User enabled.');return}
+ if(t.dataset.role){
+  const r=await api('/api/users/'+encodeURIComponent(t.dataset.role)+'/role',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:t.dataset.next})});
+  if(!r.ok){toast(r.j.error||'Failed.');return}loadUsersList();toast('Role updated.');return}
+ if(t.dataset.remove){if(!confirm('Remove user "'+t.dataset.remove+'"? This cannot be undone.'))return;
+  const r=await api('/api/users/'+encodeURIComponent(t.dataset.remove),{method:'DELETE'});
+  if(!r.ok){toast(r.j.error||'Failed.');return}loadUsersList();toast('User removed.')}};
+
+/* ---------- add / reset-password modal ---------- */
+let umMode='add',umTarget=null;
+function genPassword(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';const a=new Uint32Array(16);crypto.getRandomValues(a);return[...a].map(n=>c[n%c.length]).join('').slice(0,14)}
+function openUserModal(mode,username){umMode=mode;umTarget=username||null;
+ const add=mode==='add',setup=mode==='setup',showNameUser=add||setup;
+ $('umTitle').textContent=add?'Add back-office user':'Reset password · '+username;
+ $('umSub').textContent=add?"They'll use this Login ID and password to sign in.":'Sets a new password for this user. They are signed out everywhere.';
+ $('umNameRow').className=showNameUser?'':'hide-f';$('umUserRow').className=showNameUser?'':'hide-f';$('umRoleRow').className=add?'':'hide-f';
+ $('umName').value='';$('umUsername').value='';$('umRole').value='backoffice';$('umPass').value='';$('umPass2').value='';
+ $('umPass').type='password';$('umPass2').type='password';$('umToggle').textContent='Show';
+ $('umGo').textContent=add?'Create user':'Set password';$('umErr').style.display='none';
+ $('veil').classList.add('on');$('userModal').classList.add('on');
+ setTimeout(()=>(showNameUser?$('umName'):$('umPass')).focus(),30)}
+function closeUserModal(){$('userModal').classList.remove('on');hideVeilIfNone()}
+$('umCancel').onclick=closeAll;
+$('umUsername').oninput=e=>{e.target.value=e.target.value.toLowerCase().replace(/[^a-z0-9._@-]/g,'')};
+$('umGen').onclick=()=>{const pw=genPassword();$('umPass').value=pw;$('umPass2').value=pw;$('umPass').type='text';$('umPass2').type='text';$('umToggle').textContent='Hide'};
+$('umToggle').onclick=()=>{const t=$('umPass').type==='password'?'text':'password';$('umPass').type=t;$('umPass2').type=t;$('umToggle').textContent=t==='password'?'Show':'Hide'};
+$('userModal').onsubmit=async e=>{e.preventDefault();
+ const p1=$('umPass').value,p2=$('umPass2').value;
+ if(p1!==p2){$('umErr').textContent='Passwords do not match.';$('umErr').style.display='block';return}
+ $('umGo').disabled=true;
+ const r=umMode==='add'
+  ?await api('/api/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('umUsername').value,name:$('umName').value,role:$('umRole').value,password:p1})})
+  :await api('/api/users/'+encodeURIComponent(umTarget)+'/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p1})});
+ $('umGo').disabled=false;
+ if(!r.ok){$('umErr').textContent=r.j.error||'Failed.';$('umErr').style.display='block';
+ return}
+ closeUserModal();toast(umMode==='add'?'User created.':'Password reset.');loadUsersList()};
+function setFile(f){file=f||null;$('fname').textContent=file?`${file.name} · ${(file.size/1024/1024).toFixed(2)} MB`:'';$('upload').disabled=$('check').disabled=!file||busy;$('res').style.display='none'}
+async function fillDrawer(){const t=TABS.find(x=>x.id===cur);$('dtitle').textContent='Upload raw data · '+t.label;$('dsub').textContent='Updates the '+t.label+' dashboard for everyone';
+ $('dmeta').innerHTML=`Current data: <b>${esc(t.file||'—')}</b>${t.updatedText?`<br>Last updated ${esc(t.updatedText)} by ${esc(t.updatedBy)}`:'<br>From the original dashboard (not uploaded yet)'}`;
+ $('sheets').innerHTML=SHEETS[t.id].map(([n,c])=>`<div><b>${esc(n)}</b> <i>· ${esc(c)}</i></div>`).join('');
+ setFile(null);$('file').value='';
+ const r=await api('/api/history/'+t.id);if(!r.ok)return;
+ $('hist').innerHTML=r.j.history.length?r.j.history.slice(0,10).map(h=>`<div><span>${esc(h.wasFile||'version')} · ${esc(h.wasUpdatedText)}${h.wasUpdatedBy?' by '+esc(h.wasUpdatedBy):''}</span><button class="btn sec" data-restore="${esc(h.name)}">Restore</button></div>`).join(''):'<span style="color:#5b6b82">No uploads yet.</span>'}
+$('hist').onclick=async e=>{const b=e.target.closest('[data-restore]');if(!b)return;
+ if(!confirm('Restore this earlier version of the '+cur+' data? The current data is kept in this list, so you can switch back.'))return;
+ const r=await api('/api/restore/'+cur+'?name='+encodeURIComponent(b.dataset.restore),{method:'POST'});
+ if(!r.ok){toast(r.j.error||'Restore failed.');return}await refreshStatus(true);fillDrawer();toast('Earlier version restored.')};
+$('export').onclick=async()=>{const t=cur;const r=await fetch('/api/export/'+t,{headers:{Authorization:'Bearer '+TOK}});
+ if(!r.ok){toast('Could not download the file. Sign in again.');return}
+ const b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(TABS.find(x=>x.id===t)||{}).label+'_raw_data.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+const drop=$('drop');drop.onclick=()=>$('file').click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+$('file').onchange=e=>setFile(e.target.files[0]);
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hov')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hov')}));
+drop.addEventListener('drop',e=>{if(e.dataTransfer.files[0])setFile(e.dataTransfer.files[0])});
+$('upload').onclick=()=>send(false);$('check').onclick=()=>send(true);
+async function send(dry){if(!file||busy)return;busy=true;$('upload').disabled=$('check').disabled=true;const tab=cur;
+ const mode=document.querySelector('input[name=mode]:checked').value;
+ $('res').className='res';$('res').style.display='block';$('res').textContent=dry?'Checking file…':'Uploading and updating the dashboard…';
+ const r=await api(`/api/upload/${tab}?mode=${mode}&filename=${encodeURIComponent(file.name)}${dry?'&dryRun=1':''}`,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file});
+ busy=false;$('upload').disabled=$('check').disabled=!file;
+ if(!r.ok){$('res').className='res bad';$('res').style.display='block';
+  $('res').innerHTML=`<b>${esc(r.j.error||'Upload failed.')}</b>${r.j.details&&r.j.details.length?'<ul>'+r.j.details.map(d=>`<li>${esc(d)}</li>`).join('')+'</ul>':''}`;return}
+ const rep=r.j.report;
+ $('res').className='res ok';$('res').style.display='block';
+ $('res').innerHTML=`<b>${dry?'File looks good – nothing changed yet.':'Dashboard updated.'}</b><ul>${rep.sheets.map(s=>`<li>${esc(s.sheet)}: ${s.uploaded} row(s) read${s.total!=null?`, ${s.total} in total`:''} – ${esc(s.note)}</li>`).join('')}</ul>`+
+  (rep.warnings.length?`<ul>${rep.warnings.map(w=>`<li class="w">⚠ ${esc(w)}</li>`).join('')}</ul>`:'')+
+  (rep.ignored&&rep.ignored.filter(n=>n!=='How to use').length?`<div class="w" style="margin-top:6px">Ignored sheet(s): ${esc(rep.ignored.filter(n=>n!=='How to use').join(', '))}</div>`:'');
+ if(!dry){setFile(null);$('file').value='';await refreshStatus(true);const t=TABS.find(x=>x.id===tab);
+  $('dmeta').innerHTML=`Current data: <b>${esc(t.file)}</b><br>Last updated ${esc(t.updatedText)} by ${esc(t.updatedBy)}`;
+  const h=await api('/api/history/'+tab);if(h.ok&&cur===tab)fillHistOnly(h.j)}}
+function fillHistOnly(j){$('hist').innerHTML=j.history.slice(0,10).map(h=>`<div><span>${esc(h.wasFile||'version')} · ${esc(h.wasUpdatedText)}${h.wasUpdatedBy?' by '+esc(h.wasUpdatedBy):''}</span><button class="btn sec" data-restore="${esc(h.name)}">Restore</button></div>`).join('')}
+
+/* ---------- live refresh: dashboards reload when new data is uploaded ---------- */
+async function refreshStatus(quiet){const r=await api('/api/status');if(!r.ok)return;
+ const old=Object.fromEntries(TABS.map(t=>[t.id,t.version]));TABS=r.j.tabs;
+ if(!!r.j.user!==!!USER||(r.j.user&&USER&&r.j.user.role!==USER.role)){USER=r.j.user;drawAcct()}
+ const changed=TABS.filter(t=>old[t.id]!==undefined&&old[t.id]!==t.version);
+ for(const t of changed){if(t.id===cur)load(t.id);else if(frames[t.id]){frames[t.id].remove();delete frames[t.id]}}
+ if(changed.length&&!quiet)toast(changed.map(t=>t.label).join(', ')+' data was updated – dashboard refreshed.')}
+setInterval(()=>{if(!document.hidden)refreshStatus()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshStatus()});
+
+(async()=>{const r=await api('/api/status');if(!r.ok){$('ld').textContent='Could not reach the server.';return}
+ TABS=r.j.tabs;USER=r.j.user;if(!USER)setTok(null);drawAcct();show(location.hash.slice(1)||'inventory')})();
+</script></body></html>

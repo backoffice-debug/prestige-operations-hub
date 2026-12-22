@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="color-scheme" content="light"><meta data-lightlock><meta charset="utf-8"><script>window.__META__=/*@@META@@*/null;</script>
+<!-- hub-theme:start (shared light/dark switch; keep identical in every page) -->
+<script>
+/* Prestige Operations Hub: one light/dark choice shared by every tab. Runs in <head> so the saved choice is applied before the first paint. */
+(function(){
+  var KEY='prestige-hub-theme', root=document.documentElement, buttons=[];
+  var PAL={light:{ink:'#0f1b2d',mut:'#5b6b82',grid:'rgba(15,27,45,.10)'},dark:{ink:'#e6edf7',mut:'#9fb0c8',grid:'rgba(255,255,255,.12)'}};
+  function saved(){try{return localStorage.getItem(KEY)==='dark'?'dark':'light'}catch(e){return 'light'}}
+  function current(){return root.getAttribute('data-theme')==='dark'?'dark':'light'}
+  function paletteMap(from,to){var m={};['ink','mut','grid'].forEach(function(k){m[PAL[from][k]]=PAL[to][k]});return m}
+  function remap(o,map,seen){
+    if(!o||typeof o!=='object'||seen.indexOf(o)>=0)return;seen.push(o);
+    Object.keys(o).forEach(function(k){var v=o[k];
+      if(typeof v==='string'){if(Object.prototype.hasOwnProperty.call(map,v))o[k]=map[v]}
+      else if(v&&typeof v==='object'&&(Array.isArray(v)||Object.getPrototypeOf(v)===Object.prototype))remap(v,map,seen)});
+  }
+  function chartDefaults(mode){if(window.Chart&&Chart.defaults){Chart.defaults.color=PAL[mode].mut;Chart.defaults.borderColor=PAL[mode].grid}}
+  function recolorCharts(from,to){
+    if(!window.Chart||!Chart.instances)return;
+    var list=Chart.instances instanceof Map?Array.from(Chart.instances.values()):Object.keys(Chart.instances).map(function(k){return Chart.instances[k]});
+    var map=paletteMap(from,to);
+    list.forEach(function(ch){if(ch&&ch.config){remap(ch.config.options,map,[]);ch.update('none')}});
+  }
+  /* Use hubChart(ctx, config) instead of new Chart(ctx, config) so new charts pick up the current colours. */
+  window.hubChart=function(ctx,cfg){var m=current();chartDefaults(m);if(m==='dark'&&cfg)remap(cfg.options,paletteMap('light','dark'),[]);return new Chart(ctx,cfg)};
+  function paint(b){var m=current();b.textContent=m==='dark'?'☀️ Light mode':'🌙 Dark mode';b.setAttribute('aria-pressed',m==='dark'?'true':'false')}
+  function apply(mode,persist){
+    mode=mode==='dark'?'dark':'light';var from=current();
+    root.setAttribute('data-theme',mode);root.style.colorScheme=mode;
+    var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.setAttribute('content',mode);
+    if(persist){try{localStorage.setItem(KEY,mode)}catch(e){}}
+    if(from!==mode){chartDefaults(mode);recolorCharts(from,mode)}
+    buttons.forEach(paint);
+  }
+  var FAB='.hub-theme-fab{position:fixed;right:14px;bottom:14px;z-index:2147483000;border:1px solid #cfd7e6;background:#fff;color:#0f1b2d;border-radius:999px;padding:8px 14px;font:600 12.5px/1.2 "Segoe UI",system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(15,27,45,.18)}'+
+    '.hub-theme-fab:hover{filter:brightness(.97)}html[data-theme=dark] .hub-theme-fab{background:#16213a;color:#e6edf7;border-color:#33466b;box-shadow:0 6px 20px rgba(0,0,0,.45)}';
+  function mount(){
+    var b=document.getElementById('hubThemeBtn');
+    if(!b){var st=document.createElement('style');st.textContent=FAB;document.head.appendChild(st);
+      b=document.createElement('button');b.type='button';b.id='hubThemeBtn';b.className='hub-theme-fab';document.body.appendChild(b)}
+    b.addEventListener('click',function(){apply(current()==='dark'?'light':'dark',true)});
+    buttons.push(b);paint(b);
+  }
+  apply(saved(),false);
+  window.addEventListener('storage',function(e){if(e.key===KEY)apply(e.newValue==='dark'?'dark':'light',false)});
+  document.addEventListener('DOMContentLoaded',mount);
+})();
+</script>
+<!-- hub-theme:end -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spacetel NorCal – Inventory Count Status 2026 · DM Review</title>
+<style>
+:root{--teal:#0f4c5c;--teal2:#1b7a8c;--sand:#f6f3ee;--ink:#1d2b33;--mut:#6b7a83;--line:#e3ddd2;--ok:#2e9e6b;--warn:#e8a33d;--bad:#d64545;--acc:#c8553d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--sand);color:var(--ink);font:14px/1.55 Calibri,"Segoe UI",Arial,sans-serif}
+.hero{background:linear-gradient(120deg,var(--teal),var(--teal2));color:#fff;padding:44px 20px 90px}
+.w{max-width:1150px;margin:auto}
+.tag{display:inline-block;background:rgba(255,255,255,.15);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:600}
+h1{font-size:36px;font-weight:800;letter-spacing:-.5px;margin:14px 0 4px}.hero p{opacity:.8}
+main{margin-top:-56px;padding:0 20px 40px}
+.tabs{display:flex;gap:6px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(15,76,92,.15);overflow-x:auto}
+.tab{flex:1;min-width:130px;border:0;background:none;padding:12px 14px;border-radius:10px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tab small{display:block;font-weight:500;font-size:11px}.tab.on{background:var(--teal);color:#fff}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+.kp div{padding:20px;border-right:1px solid var(--line)}.kp div:last-child{border:0}
+.kp b{display:block;font-size:28px;font-weight:800;color:var(--teal)}.kp span{color:var(--mut);font-size:12px;text-transform:uppercase;font-weight:600;letter-spacing:.05em}
+.kp .lossk{background:#fdecea}.kp .lossk b{color:var(--bad)}
+h2{font-size:18px;font-weight:800;margin:32px 0 14px;display:flex;align-items:center;gap:10px}
+h2:before{content:"";width:5px;height:20px;background:var(--acc);border-radius:3px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.fb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:18px;display:grid;gap:10px}
+.fr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fl{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.08em;min-width:56px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 13px;border-radius:30px;cursor:pointer;font:inherit;font-weight:600}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+select,input[type=text]{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;background:#fff;color:var(--ink)}
+input[type=text]{min-width:210px}
+.tg{display:flex;gap:6px;align-items:center;color:var(--bad);font-weight:700;cursor:pointer}.tg input{accent-color:var(--bad)}
+.rs{margin-left:auto;background:none;border:0;color:var(--teal2);text-decoration:underline;cursor:pointer;font:inherit;font-weight:600}
+.g3{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}@media(max-width:900px){.g3{grid-template-columns:1fr}}
+.gc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.gc h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-bottom:14px}
+.ch{display:flex;align-items:flex-end;gap:8px;height:170px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px}
+.col i{width:100%;max-width:32px;border-radius:6px 6px 0 0;background:var(--teal2);min-height:3px}
+.col i.l{background:var(--bad)}.col i.z{background:#e5e0d6}.col b{font-size:12px;margin-bottom:3px}
+.lb{display:flex;gap:8px;margin-top:6px}.lb span{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.dn{width:150px;height:150px;border-radius:50%;margin:4px auto 14px;position:relative}
+.dn:after{content:attr(data-c);position:absolute;inset:26px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:var(--teal)}
+.lg2 div{display:flex;align-items:center;gap:8px;font-size:12px;padding:2px 0}.lg2 i{width:10px;height:10px;border-radius:3px}.lg2 b{margin-left:auto}
+.hb{margin-bottom:12px}.hb div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;margin-bottom:4px}
+.bar{height:10px;background:#ece7dd;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal2);border-radius:6px}
+.st{display:grid;grid-template-columns:170px 1fr 110px 80px 90px;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.st:last-child{border:0}.st small{color:var(--mut);display:block}.st b{font-size:15px}.st .bar i{background:linear-gradient(90deg,var(--ok),#5cc596)}
+.n{text-align:right;font-weight:700}.n small{font-weight:400}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{background:#faf8f4;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid #f0ebe1}tr:last-child td{border:0}
+tr.ls td{background:#fdecea}tr.ls td:first-child{border-left:4px solid var(--bad)}
+.hm td{text-align:center;padding:9px 6px}.hm td:first-child{text-align:left;font-weight:600;white-space:nowrap}
+.c{display:inline-block;width:28px;height:28px;border-radius:50%;line-height:28px;font-size:12px;font-weight:700;color:#fff}
+.g{background:var(--ok)}.y{background:var(--warn)}.r{background:var(--bad)}.x{background:#e5e0d6;color:#a39d90}
+.pill{padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap}
+.pill.g{background:#e1f4ea;color:#1f7a50}.pill.r{background:#fbe4e4;color:#b02f2f}
+.lg{display:flex;gap:18px;color:var(--mut);font-size:12px;margin-top:12px;flex-wrap:wrap}.lg .c{width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+.mono{font-family:Consolas,monospace;font-size:12px;color:var(--mut)}
+.em{text-align:center;color:var(--mut);padding:26px}
+.sp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.sp div{background:#fff;border:1px solid var(--bad);border-left:6px solid var(--bad);border-radius:12px;padding:16px}
+.sp b{font-size:26px;color:var(--bad);display:block}.sp small{color:var(--mut)}
+footer{margin-top:30px;color:var(--mut);font-size:12px}
+@media(max-width:700px){.st{grid-template-columns:1fr 1fr}.st .bar{grid-column:1/-1}}
+
+/* ---- Dark theme (shared hub switch) ---- */
+html[data-theme=dark]{color-scheme:dark;--sand:#0b1220;--ink:#e6edf7;--mut:#9aabc4;--line:#26344f}
+html[data-theme=dark] body{background:var(--sand);color:var(--ink)}
+html[data-theme=dark] .tabs,html[data-theme=dark] .kp,html[data-theme=dark] .card,html[data-theme=dark] .fb,html[data-theme=dark] .gc,html[data-theme=dark] .sp div{background:#111a2e;box-shadow:none}
+html[data-theme=dark] .tabs{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-theme=dark] .tab{color:var(--mut)}
+html[data-theme=dark] .tab.on{background:#1b7a8c;color:#fff}
+html[data-theme=dark] .kp .lossk{background:#3a1820}
+html[data-theme=dark] .kp b{color:#7dd3e0}
+html[data-theme=dark] .kp .lossk b{color:#ff7b7b}
+html[data-theme=dark] .chip{background:#111a2e;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .chip.on{background:#1b7a8c;border-color:#1b7a8c;color:#fff}
+html[data-theme=dark] select,html[data-theme=dark] input[type=text]{background:#0f172a;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .rs{color:#7dd3e0}
+html[data-theme=dark] .tg{color:#ff7b7b}
+html[data-theme=dark] .col i{background:#2a8fa3}
+html[data-theme=dark] .col i.z{background:#2a3850}
+html[data-theme=dark] .col i.l{background:#e0524f}
+html[data-theme=dark] .bar{background:#243249}
+html[data-theme=dark] .dn:after{background:#111a2e;color:#7dd3e0}
+html[data-theme=dark] th{background:#162238;color:var(--mut)}
+html[data-theme=dark] td{border-bottom-color:#1d2a42}
+html[data-theme=dark] tr.ls td{background:#3a1820}
+html[data-theme=dark] .st[style*="fdecea"]{background:#3a1820}
+html[data-theme=dark] .x{background:#2a3850;color:#7b8aa6}
+html[data-theme=dark] .pill.g{background:#103d2a;color:#6ee7b7}
+html[data-theme=dark] .pill.r{background:#4a1a1f;color:#ff9b9b}
+html[data-theme=dark] .sp div{border-color:#ff7b7b}
+html[data-theme=dark] .sp b{color:#ff7b7b}
+</style></head><body>
+<div class="hero"><div class="w"><span class="tag">SPACETEL LLC · NORTHERN CALIFORNIA</span>
+<h1>Inventory Count Status <span data-v="yr"></span></h1><p>District Manager review · <span data-v="per"></span> · <span data-v="nst"></span> stores</p></div></div>
+<main><div class="w"><div class="tabs" id="tabs"></div><div id="app"></div>
+<footer>Source: updated Inventory Count Status workbook (one tab per district manager), <span data-v="pers"></span>.<span data-v="upd"></span> Variance register and loss come from each DM’s monthly summary tab; a clean month is a store-month with no variance recorded. Each tab is one district manager.</footer></div></main>
+<script>
+const {D,months:M0,year:YR}=/*@@DATA@@*/;
+const fmo=(d,c)=>new Set(d.V.filter(x=>x[1]==c).map(x=>x[0])).size;
+const M=M0,NM=M.length,$=i=>document.getElementById(i);
+const CATS=["Found in store","Sold","With Sam / Office","Missing / Removed"],CC=["#2e9e6b","#1b7a8c","#e8a33d","#d64545"];
+const $$=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+let tab="all",store="";
+const TABS=[["all","All DMs","Overview"],...D.map(d=>[d.id,d.name,Object.keys(d.stores).length+" stores"])];
+function drawTabs(){$("tabs").innerHTML=TABS.map(t=>`<button class="tab ${t[0]==tab?'on':''}" data-t="${t[0]}">${t[1]}<small>${t[2]}</small></button>`).join("");
+ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.t;store="";drawTabs();shell()})}
+const kp=a=>`<div class="kp">${a.map(k=>`<div class="${k[2]||''}"><b ${k[3]?`style="color:${k[3]}"`:''}>${k[0]}</b><span>${k[1]}</span></div>`).join("")}</div>`;
+const monthChart=(c)=>{const mx=Math.max(1,...c.map(x=>x[0]));return `<div class="ch">${c.map(x=>`<div class="col"><b>${x[0]||""}</b><i class="${x[1]?'l':x[0]?'':'z'}" style="height:${x[0]?x[0]/mx*85:2}%"></i></div>`).join("")}</div><div class="lb">${M.map(m=>`<span>${m}</span>`).join("")}</div>`};
+const bars=(r)=>{const mx=Math.max(1,...r.map(x=>x[1]));return r.map(x=>`<div class="hb"><div><span>${x[0]}</span><span>${x[2]}</span></div><div class="bar"><i style="width:${x[1]/mx*100}%;${x[3]?'background:var(--bad)':''}"></i></div></div>`).join("")};
+const donut=(F)=>{const cnt=CATS.map(c=>F.filter(x=>x[5]==c).length),t=F.length;let a=0;
+ const bg=t?`conic-gradient(${cnt.map((c,i)=>{const s=a/t*360;a+=c;return `${CC[i]} ${s}deg ${a/t*360}deg`}).join(",")})`:"#e5e0d6";
+ return `<div class="dn" style="background:${bg}" data-c="${t}"></div><div class="lg2">${CATS.map((c,i)=>cnt[i]?`<div><i style="background:${CC[i]}"></i>${c}<b>${cnt[i]}</b></div>`:"").join("")}</div>`};
+const mcount=F=>M.map(m=>{const f=F.filter(x=>x[0]==m);return [f.length,f.some(x=>x[7]>0)]});
+
+function shell(){
+ if(tab=="all")return updAll();
+ const d=D.find(x=>x.id==tab);
+ $("app").innerHTML=`<div id="o1"></div><div class="fb"><div class="fr"><span class="fl">STORE</span><span id="fs" class="fr"></span></div>
+ <div class="fr"><span class="fl">FILTER</span><select id="fm"><option value="">All months</option>${M.map(m=>`<option>${m}</option>`).join("")}</select>
+ <select id="fst"><option value="">All statuses</option><option>Accurate</option><option>Not Accurate</option></select>
+ <select id="fc"><option value="">All outcomes</option>${CATS.map(c=>`<option>${c}</option>`).join("")}</select>
+ <input type="text" id="q" placeholder="Search product or IMEI…"><label class="tg"><input type="checkbox" id="lo"> Losses only</label><button class="rs" id="rs">Reset</button></div></div><div id="o2"></div>`;
+ ["fm","fst","fc","lo"].forEach(i=>$(i).onchange=updDM);$("q").oninput=updDM;
+ $("rs").onclick=()=>{store="";["fm","fst","fc","q"].forEach(i=>$(i).value="");$("lo").checked=false;updDM()};updDM()}
+
+function updAll(){
+ const rows=[];D.forEach(d=>Object.entries(d.stores).forEach(([c,n])=>{const f=fmo(d,c),v=d.V.filter(x=>x[1]==c);
+  rows.push({dm:d.name,c,n,w:NM,f,a:(NM-f)/NM*100,v:v.length,l:sum(v,x=>x[7])})}));
+ rows.sort((a,b)=>b.l-a.l||b.f-a.f);
+ const all=D.flatMap(d=>d.V.map(x=>[...x,d.name])),tl=sum(all,x=>x[7]),W=sum(rows,r=>r.w),Fw=sum(rows,r=>r.f);
+ $("app").innerHTML=kp([[D.length,"District managers"],[rows.length,"Stores"],[W,"Store-months reviewed"],[all.length,"Variance items"],[$$(tl),"Total loss","lossk"]])+
+ `<h2>Loss Spotlight</h2><div class="sp">${all.filter(x=>x[7]>0).sort((a,b)=>b[7]-a[7]).map(x=>`<div><small>${x[9]} · Store ${x[1]} ${D.find(d=>d.name==x[9]).stores[x[1]]} · ${x[0]}</small><b>${$$(x[7])}</b>${x[2]}<br><small>${x[4]} · ${x[3]}</small></div>`).join("")}</div>
+ <h2>DM Comparison</h2><div class="g3">
+ <div class="gc"><h3>Variance items by month (all DMs)</h3>${monthChart(mcount(all))}</div>
+ <div class="gc"><h3>Loss by DM</h3>${bars(D.map(d=>{const l=sum(d.V,x=>x[7]);return [d.name,l,$$(l),l>0]}))}</div>
+ <div class="gc"><h3>Clean store-months by DM</h3>${bars(D.map(d=>{const cs=Object.keys(d.stores),w=cs.length*NM,f=sum(cs,c=>fmo(d,c));return [d.name,(w-f)/w*100,((w-f)/w*100).toFixed(1)+"%",0]}))}</div></div>
+ <h2>All Stores Ranked by Loss &amp; Variance Months</h2><div class="card">${rows.map(r=>`<div class="st" style="${r.l>0?'background:#fdecea':''}"><div><small>${r.dm} · Store ${r.c}</small><b>${r.n}</b></div>
+ <div><div class="bar"><i style="width:${r.a}%;${r.a<80?'background:var(--warn)':''}${r.a<50?';background:var(--bad)':''}"></i></div></div>
+ <div class="n">${NM-r.f}/${NM}<small><br>clean months</small></div><div class="n">${r.v}<small><br>variances</small></div>
+ <div class="n" style="color:${r.l?'var(--bad)':'var(--ok)'}">${$$(r.l)}<small style="color:var(--mut)"><br>loss</small></div></div>`).join("")}</div>`}
+
+function updDM(){
+ const d=D.find(x=>x.id==tab),codes=Object.keys(d.stores),q=$("q").value.toLowerCase();
+ const pass=x=>(!store||x[1]==store)&&(!$("fm").value||x[0]==$("fm").value)&&(!$("fst").value||x[6]==$("fst").value)&&(!$("fc").value||x[5]==$("fc").value)&&(!$("lo").checked||x[7]>0)&&(!q||(x[2]+x[3]).toLowerCase().includes(q));
+ $("fs").innerHTML=[["","All stores"],...codes.map(c=>[c,c+" "+d.stores[c]])].map(([c,l])=>`<button class="chip ${store==c?'on':''}" data-s="${c}">${l}</button>`).join("");
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{store=b.dataset.s;updDM()});
+ const F=d.V.filter(pass),sel=codes.filter(c=>!store||c==store),W=sel.length*NM,Fw=sum(sel,c=>fmo(d,c)),loss=sum(F,x=>x[7]);
+ $("o1").innerHTML=kp([[sel.length,"Stores"],[W-Fw+" / "+W,"Clean store-months"],[((W-Fw)/W*100).toFixed(1)+"%","Clean-month rate","","var(--ok)"],[F.length,"Variance items"],[$$(loss),"Total loss","lossk"]]);
+ const cmx=Math.max(1,...codes.map(c=>F.filter(x=>x[1]==c).length));
+ $("o2").innerHTML=`<h2>Key Graphs</h2><div class="g3"><div class="gc"><h3>Variance items by month</h3>${monthChart(mcount(F))}</div>
+ <div class="gc"><h3>Outcome mix</h3>${donut(F)}</div>
+ <div class="gc"><h3>Variances &amp; loss by store</h3>${bars(codes.map(c=>{const f=F.filter(x=>x[1]==c),l=sum(f,x=>x[7]);return [d.stores[c],f.length,f.length+" items"+(l?` · <b style="color:var(--bad)">${$$(l)}</b>`:""),l>0]}))}</div></div>
+ <h2>Store Performance</h2><div class="card">${codes.map(c=>{const fw=fmo(d,c),a=(NM-fw)/NM*100,f=F.filter(x=>x[1]==c),l=sum(f,x=>x[7]);
+ return `<div class="st" style="${store&&store!=c?'opacity:.4':''}"><div><small>Store ${c}</small><b>${d.stores[c]}</b></div><div><div class="bar"><i style="width:${a}%;${a<80?'background:var(--warn)':''}${a<50?';background:var(--bad)':''}"></i></div></div>
+ <div class="n">${NM-fw}/${NM}<small><br>clean months</small></div><div class="n">${f.length}<small><br>variances</small></div><div class="n" style="color:${l?'var(--bad)':'var(--ok)'}">${$$(l)}<small style="color:var(--mut)"><br>loss</small></div></div>`}).join("")}</div>
+ <h2>Monthly Overview</h2><div class="card"><table class="hm"><thead><tr><th>Store</th>${M.map(m=>`<th style="text-align:center">${m}</th>`).join("")}</tr></thead><tbody>${codes.map(c=>`<tr><td>${c} · ${d.stores[c]}</td>${M.map(m=>{
+  const all=d.V.filter(x=>x[0]==m&&x[1]==c),v=all.filter(pass);
+  return !all.length?"<td><span class='c g'>✓</span></td>":!v.length?`<td><span class='c x'>${all.length}</span></td>`:`<td><span class='c ${v.some(x=>x[7]>0)?'r':'y'}'>${v.length}</span></td>`}).join("")}</tr>`).join("")}</tbody></table></div>
+ <div class="lg"><span><i class="c g"></i>No variance</span><span><i class="c y"></i>Variance (no loss)</span><span><i class="c r"></i>Loss</span><span><i class="c x"></i>Filtered out</span></div>
+ <h2>Variance Details <span style="font-size:13px;font-weight:400;color:var(--mut)">— showing ${F.length} of ${d.V.length}</span></h2>
+ <div class="card"><table><thead><tr><th>Month</th><th>Store</th><th>Product</th><th>IMEI / ICCID</th><th>Comment</th><th>Status</th><th>Unit cost</th><th>Loss</th></tr></thead><tbody>${F.length?F.map(x=>`<tr class="${x[7]>0?'ls':''}"><td>${x[0]}</td><td>${x[1]} · ${d.stores[x[1]]}</td><td>${x[2]}</td><td class="mono">${x[3]}</td><td>${x[4]}</td>
+ <td><span class="pill ${x[6]=='Accurate'?'g':'r'}">${x[6]}</span></td><td>${x[8]?$$(x[8]):"–"}</td><td style="font-weight:${x[7]>0?800:400};color:${x[7]>0?'var(--bad)':'inherit'}">${$$(x[7])}</td></tr>`).join(""):`<tr><td colspan="8" class="em">No records match these filters.</td></tr>`}</tbody></table></div>`}
+
+drawTabs();shell();
+</script><script>(function(){const F=['January','February','March','April','May','June','July','August','September','October','November','December'],nst=D.reduce((t,d)=>t+Object.keys(d.stores).length,0),
+fi=F[["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(M[0])],la=F[["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(M[M.length-1])],
+mt=window.__META__,v={yr:YR,per:(fi===la?fi:fi+' to '+la)+' '+YR,pers:M[0]+(M.length>1?' – '+M[M.length-1]:'')+' '+YR,nst:nst,upd:mt&&mt.updatedText?' Last updated '+mt.updatedText+'.':''};
+document.querySelectorAll('[data-v]').forEach(e=>e.textContent=v[e.dataset.v]);document.title='Inventory Count Status '+YR+' · DM Review'})();</script></body></html>
