@@ -1,9 +1,0 @@
-# Netlify build for the password-protected static site (Git-connected sites).
-# Set SITE_PASSWORD (12+ characters) under Site configuration > Environment variables.
-# The build reads data/*.json, so keep this repository private.
-[build]
-  command = "node scripts/build-static.js dist"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "20"
