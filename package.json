@@ -1,0 +1,16 @@
+{
+  "name": "prestige-operations-hub",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Prestige Operations Hub dashboards with back-office Excel uploads, dark mode and a Netlify static build",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "users": "node scripts/users.js",
+    "build:static": "node scripts/build-static.js dist"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}
