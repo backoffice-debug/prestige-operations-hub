@@ -1,9 +1,0 @@
-{
-  "admin": {
-    "name": "Admin",
-    "role": "admin",
-    "hash": "scrypt$16384$8$1$rGubOIDBJAmNwDQV4WZtHA==$yo1tmjIs0+PZsnlLkxfMiTsIBbz22ZN0vTdMnaPc/RKx09+r0QEuO7j7xJ80URGKAZX6E7lirovUkutU6QT++g==",
-    "created": "2026-12-22T21:17:40.932Z",
-    "disabled": false
-  }
-}
