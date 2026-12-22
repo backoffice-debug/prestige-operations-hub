@@ -1,0 +1,18 @@
+{
+  "name": "prestige-operations-hub",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Prestige Operations Hub: password-protected dashboards and back-office uploads on Netlify (GitHub storage)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "users": "node scripts/users.js",
+    "build:static": "node scripts/build-static.js dist"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "8.1.0"
+  }
+}

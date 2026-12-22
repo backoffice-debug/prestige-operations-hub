@@ -1,0 +1,10 @@
+# Netlify build: static dashboards (password-protected) plus the back-office API.
+# Set these under Site configuration > Environment variables (see README, "Netlify setup").
+# The build reads data/*.json, so keep this repository private.
+[build]
+  command = "node scripts/build-static.js dist"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"

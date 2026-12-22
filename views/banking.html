@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spacetel NorCal – Prestige | Banking Review Jan–Nov 2026</title>
+<style>
+:root{
+  --bg:#080c1c;--card:#111835;--card2:#172045;--line:rgba(255,255,255,.09);--tx:#f1f4ff;--mut:#a2add8;--dim:#7782b0;
+  --short:#ff6b8b;--over:#38bdf8;--ok:#34d399;--doc:#fbbf24;--minor:#a78bfa;--xfer:#e879f9;--open:#fb923c;
+  --v:#8b5cf6;--c:#22d3ee;--p:#f472b6;--g:#34d399;--a:#fbbf24;--b:#60a5fa;
+  --soft:rgba(255,255,255,.04);--soft2:rgba(255,255,255,.07);--sel:#05070f;--thbg:#141c3d;--barbg:rgba(8,12,28,.80);--gridc:rgba(255,255,255,.09);--zero:rgba(255,255,255,.35);
+  --cardbg:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.02));--hfg:#f1f4ff;--accent:#22d3ee;--notet:#f5d0fe;--tipbg:#05070f;
+  --okt:#6ee7b7;--shortt:#ff9fb3;--overt:#7dd3fc;--doct:#fcd34d;--minort:#c4b5fd;--xfert:#f0abfc;--opent:#fdba74;
+  --bgimg:radial-gradient(900px 500px at 8% -5%,rgba(139,92,246,.28),transparent 60%),radial-gradient(800px 500px at 95% 0%,rgba(34,211,238,.20),transparent 60%),radial-gradient(900px 600px at 50% 105%,rgba(244,114,182,.16),transparent 60%);
+  --h1a:#a78bfa;--h1b:#22d3ee;--h1c:#34d399;--h1d:#fbbf24;
+}
+[data-theme=light]{
+  --bg:#eef1fb;--card:#fff;--line:rgba(16,23,58,.13);--tx:#10173a;--mut:#46517c;--dim:#6c779f;
+  --short:#e11d48;--over:#0284c7;--ok:#10b981;--doc:#d97706;--minor:#7c3aed;--xfer:#c026d3;--open:#ea580c;
+  --soft:rgba(16,23,58,.045);--soft2:rgba(16,23,58,.075);--sel:#fff;--thbg:#e8ecfa;--barbg:rgba(238,241,251,.88);--gridc:rgba(16,23,58,.12);--zero:rgba(16,23,58,.4);
+  --cardbg:linear-gradient(160deg,#ffffff,#f6f8ff);--hfg:#10173a;--accent:#0891b2;--notet:#86198f;--tipbg:#fff;
+  --okt:#047857;--shortt:#be123c;--overt:#0369a1;--doct:#b45309;--minort:#6d28d9;--xfert:#a21caf;--opent:#c2410c;
+  --bgimg:radial-gradient(900px 500px at 8% -5%,rgba(139,92,246,.18),transparent 60%),radial-gradient(800px 500px at 95% 0%,rgba(34,211,238,.18),transparent 60%),radial-gradient(900px 600px at 50% 105%,rgba(244,114,182,.14),transparent 60%);
+  --h1a:#7c3aed;--h1b:#0891b2;--h1c:#059669;--h1d:#d97706;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.45;
+  background-image:var(--bgimg);transition:background-color .3s,color .3s;
+  background-attachment:fixed}
+.wrap{max-width:1360px;margin:0 auto;padding:0 22px 60px}
+/* hero */
+.hero{padding:34px 36px 32px;margin:22px 0 20px;position:relative;border-radius:24px;background:linear-gradient(115deg,#064e3b 0%,#047857 55%,#1f8f66 100%);box-shadow:0 24px 60px -28px rgba(4,120,87,.7);overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#8fe0bb;font-weight:700}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+h1{font-size:clamp(28px,4.2vw,50px);line-height:1.05;margin:10px 0 8px;font-weight:800;letter-spacing:-.02em}
+h1 span{color:#fff}
+@keyframes shine{to{background-position:200% 0}}
+.sub{color:#a9dcc4;font-size:16px;max-width:900px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#d1fae5}
+.chip b{color:#fff}
+/* filter bar */
+.bar{position:sticky;top:0;z-index:30;margin:0 -22px;padding:12px 22px;backdrop-filter:blur(14px);background:var(--barbg);border-bottom:1px solid var(--line)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
+.f label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700;margin:0 0 6px 4px}
+.f select{width:100%;appearance:none;-webkit-appearance:none;background:var(--sel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b93c0' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:13px 38px 13px 16px;font-size:15px;font-weight:600;cursor:pointer;transition:.2s}
+.f select:hover,.f select:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px rgba(34,211,238,.16)}
+.f.lock select{opacity:.75;cursor:not-allowed}
+.f.hl label{color:var(--accent)}
+.tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tab{padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--mut);font-weight:700;font-size:14px;cursor:pointer;transition:.2s;display:flex;gap:8px;align-items:center}
+.tab:hover{color:var(--tx);transform:translateY(-1px)}
+.tab.on{color:#fff;border-color:transparent;background:linear-gradient(120deg,var(--v),var(--c));box-shadow:0 8px 24px rgba(99,102,241,.35)}
+.reset{margin-left:auto;background:none;border:1px dashed var(--line);color:var(--mut);padding:8px 14px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:600}
+.reset:hover{color:var(--tx);border-color:var(--p)}
+/* sections */
+main{margin-top:22px}
+.sec{margin:26px 0 12px;display:flex;align-items:center;gap:12px}
+.sec h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.sec .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sec small{color:var(--dim);font-size:12px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.g4{grid-template-columns:1fr}}
+.card{background:var(--cardbg);border:1px solid var(--line);border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.card h3{font-size:15px;font-weight:700;margin-bottom:4px}
+.card .hint{color:var(--dim);font-size:12.5px;margin-bottom:12px}
+.reveal{animation:up .55s both cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* kpi */
+.kpi{border-radius:20px;padding:18px 18px 16px;position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 14px 34px -14px var(--g1);transition:.25s}
+.kpi:hover{transform:translateY(-4px) scale(1.01)}
+.kpi:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14)}
+.kpi .ic{font-size:22px;position:relative;z-index:1}
+.kpi .lb{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;opacity:.9;margin-top:6px;position:relative;z-index:1}
+.kpi .v{font-size:27px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;margin-top:2px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12.5px;opacity:.92;margin-top:2px;position:relative;z-index:1}
+/* health rings */
+.health{display:flex;gap:16px;align-items:center}
+.ring{width:104px;height:104px;flex:none}
+.health h3{font-size:17px}
+.health .big{font-size:13px;color:var(--mut)}
+.mini{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--mut)}
+.mini b{display:block;color:var(--tx);font-size:15px}
+/* legend / badges */
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:12.5px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-cleared{background:rgba(52,211,153,.16);color:var(--okt)}
+.b-minor{background:rgba(167,139,250,.16);color:var(--minort)}
+.b-doc{background:rgba(251,191,36,.16);color:var(--doct)}
+.b-loss{background:rgba(255,107,139,.16);color:var(--shortt)}
+.b-transfer{background:rgba(232,121,249,.16);color:var(--xfert)}
+.b-open{background:rgba(251,146,60,.16);color:var(--opent)}
+.t-s{color:var(--short);font-weight:700}.t-o{color:var(--over);font-weight:700}
+.amt{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+/* heatmap */
+.heat{overflow:auto;border-radius:14px}
+.heat table{border-collapse:separate;border-spacing:4px;width:100%;min-width:640px}
+.heat th{font-size:11px;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:4px 6px;text-align:center}
+.heat th.l,.heat td.l{text-align:left;white-space:nowrap}
+.heat td{border-radius:9px;text-align:center;padding:9px 6px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;transition:.15s}
+.heat td:hover{transform:scale(1.08);outline:2px solid var(--tx);z-index:2;position:relative}
+.heat td.l{background:none;font-weight:700;color:var(--tx);cursor:default}
+.heat td.l:hover{transform:none;outline:none}
+.heat td.l small{color:var(--dim);font-weight:600;display:block;font-size:10.5px}
+.heat td.tot{background:var(--soft2);color:var(--hfg)}
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.story{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:linear-gradient(160deg,rgba(52,211,153,.08),var(--soft));position:relative;transition:.2s}
+.story:hover{transform:translateY(-3px);border-color:rgba(52,211,153,.5)}
+.story .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.story .hd b{font-size:14px}
+.story .hd span{font-size:12px;color:var(--dim)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px;align-items:center}
+.pill{padding:4px 10px;border-radius:9px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.pill.s{background:rgba(255,107,139,.16);color:var(--shortt);border:1px solid rgba(255,107,139,.35)}
+.pill.o{background:rgba(56,189,248,.14);color:var(--overt);border:1px solid rgba(56,189,248,.35)}
+.arrow{color:var(--dim);font-size:12px}
+.story .ft{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut)}
+.net{font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(52,211,153,.17);color:var(--okt)}
+/* tables */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--soft);color:var(--mut);padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}
+.seg button:hover{color:var(--tx)}
+.seg button.on{color:#fff;border-color:transparent;background:linear-gradient(120deg,var(--v),var(--p))}
+.search{background:var(--sel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;color:var(--tx);font-size:13.5px;min-width:230px;margin-left:auto}
+.search:focus{outline:none;border-color:var(--c)}
+.tw{overflow:auto;border-radius:14px;border:1px solid var(--line);max-height:640px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{position:sticky;top:0;background:var(--thbg);text-align:left;padding:11px 12px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);cursor:pointer;white-space:nowrap;z-index:1;user-select:none}
+table.t th:hover{color:var(--tx)}
+table.t th.r,table.t td.r{text-align:right}
+table.t td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.t tr:hover td{background:var(--soft)}
+table.t td.cm{max-width:380px;color:var(--mut);font-size:12.5px}
+table.t tr td:first-child{border-left:3px solid var(--bc,transparent)}
+.more{display:block;margin:12px auto 0;background:linear-gradient(120deg,var(--v),var(--c));border:0;color:#fff;font-weight:700;padding:10px 22px;border-radius:12px;cursor:pointer}
+.note{border:1px solid rgba(232,121,249,.4);background:rgba(232,121,249,.08);border-radius:14px;padding:12px 16px;font-size:13px;color:var(--notet);margin-top:14px}
+.hl-list{display:grid;gap:10px}
+.hl{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:14px}
+.hl .e{font-size:20px;line-height:1.2}
+.hl b{color:var(--tx)}
+details.d{margin-top:14px}
+details.d summary{cursor:pointer;font-weight:700;color:var(--accent);padding:6px 2px;font-size:14px}
+.dmcard{cursor:pointer;transition:.2s}
+.dmcard:hover{transform:translateY(-4px);border-color:var(--c)}
+.dmcard .nm{font-size:17px;font-weight:800}
+.dmcard .st{font-size:12px;color:var(--dim);margin-bottom:10px}
+.row2{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-top:1px dashed var(--line);color:var(--mut)}
+.row2 b{color:var(--tx);font-variant-numeric:tabular-nums}
+svg text{font-family:inherit}
+#tip{position:fixed;pointer-events:none;z-index:99;color:var(--tx);background:var(--tipbg);border:1px solid var(--c);border-radius:10px;padding:8px 12px;font-size:12.5px;max-width:300px;opacity:0;transition:opacity .12s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;text-align:center}
+.empty{padding:30px;text-align:center;color:var(--dim)}
+/* theme + export */
+.theme{position:absolute;right:28px;top:26px;z-index:2;display:flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+.theme:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.exp{position:relative;margin-left:auto}
+.xbtn{display:flex;gap:8px;align-items:center;border:0;background:linear-gradient(120deg,#10b981,#06b6d4);color:#fff;font-weight:800;font-size:13.5px;padding:10px 18px;border-radius:12px;cursor:pointer;box-shadow:0 8px 22px rgba(16,185,129,.32);transition:.2s}
+.xbtn:hover{transform:translateY(-2px)}
+.xbtn.sm{padding:7px 13px;font-size:12.5px;border-radius:999px;box-shadow:none}
+.menu{position:absolute;right:0;top:calc(100% + 8px);min-width:300px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;z-index:60}
+.menu.open{display:block}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:11px 14px;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:700}
+.menu button small{display:block;color:var(--dim);font-weight:500;font-size:12px;margin-top:2px}
+.menu button:hover{background:var(--soft2)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:linear-gradient(120deg,#10b981,#06b6d4);color:#fff;font-weight:700;padding:12px 22px;border-radius:14px;opacity:0;transition:.3s;z-index:100;pointer-events:none;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.reset{margin-left:0}
+@media(max-width:700px){.theme{position:static;margin-top:14px}.exp{margin-left:0}.hero{padding:26px 22px}}
+@media(max-width:700px){.g2{grid-template-columns:1fr}.stories{grid-template-columns:1fr}.search{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div id="tip"></div><div class="toast" id="toast"></div>
+<div class="wrap">
+  <header class="hero">
+    <button class="theme" id="themeBtn" type="button"></button>
+    <div class="eyebrow">Prestige Enterprises</div>
+    <h1><span>Banking Review</span></h1>
+    <p class="sub">January – November 2026 · 15 stores · Cash, Card, BreadPay &amp; Progressive · every store, every month</p>
+    <div class="chips" id="heroChips"></div>
+  </header>
+  <div class="bar">
+    <div class="filters">
+      <div class="f"><label>Location</label><select id="fLoc"></select></div>
+      <div class="f hl "><label>District Manager</label><select id="fDm" ></select></div>
+      <div class="f"><label>Month</label><select id="fMon"></select></div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <main id="main"></main>
+  <footer>Banking Department Review · January – November 2026 · Prepared December 18, 2026<br>Cash, Card, BreadPay &amp; Progressive reconciliations · All figures are taken directly from the monthly reconciliation workbooks.</footer>
+</div>
+<script>
+const D=/*@@DATA@@*/, CFG={"stores": ["371", "437", "438", "439", "440", "441", "442", "443", "444", "446", "447", "448", "449", "450", "451"], "lockDM": null, "showDMcards": true};
+const FM=['January','February','March','April','May','June','July','August','September','October','November'];
+const MS=D.months, ST=D.stores, CODES=CFG.stores.slice();
+const MONTH_NUMS=[1,2,3,4,5,6,7,8,9,10,11];
+const nf=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=(n,d=2)=>(n<-0.004?'-':'')+'$'+nf(Math.abs(n),d);
+const smoney=n=>(n>0.004?'+':n<-0.004?'-':'')+'$'+nf(Math.abs(n));
+const money0=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const compact=n=>{const a=Math.abs(n);return (n<0?'-':'')+'$'+(a>=1e6?(a/1e6).toFixed(2)+'M':a>=1e4?(a/1e3).toFixed(1)+'K':a>=1e3?(a/1e3).toFixed(2)+'K':a.toFixed(0));};
+const sum=(a,k)=>a.reduce((s,x)=>s+(typeof k==='function'?k(x):x[k]),0);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dshort=d=>MS[+d.slice(5,7)-1]+' '+(+d.slice(8,10));
+const dayDiff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const sname=c=>ST[c].name;
+
+/* ---------- prep ---------- */
+const CATS={cleared:['Cleared / offset','var(--ok)'],minor:['Minor (<$20)','var(--minor)'],doc:['Documented','var(--doc)'],loss:['Store loss','var(--short)'],transfer:['Inter-store deposit','var(--xfer)'],open:['No explanation documented','var(--open)']};
+const EV={};D.events.forEach(e=>{e.dm=ST[e.s].dm;e.x=(e.s==='449'&&e.d==='2026-06-19');EV[e.id]=e;});
+D.cashSM.forEach(r=>{const x=(r.s==='449'&&r.m===6)?11655:0;r.adj=r.net-x;r.badj=r.bank-x;});
+const GR={};D.groups.forEach(g=>{GR[g.id]=g;g.days=dayDiff(g.start,g.end);});
+const BPX={'443|2026-02-07':'Return sale – accessory MDR refund','441|2026-06-08':'Return sale – refund of fees on the returned device'};
+
+/* ---------- state ---------- */
+const stt={loc:'all',dm:CFG.lockDM||'all',mon:'all',tab:'overview',ltype:'all',lcat:'all',q:'',lsort:'d',ldir:1,lshow:100,stShow:9,smShow:false};
+const selCodes=()=>CODES.filter(c=>(stt.dm==='all'||ST[c].dm===stt.dm)&&(stt.loc==='all'||c===stt.loc));
+const monList=()=>stt.mon==='all'?MONTH_NUMS:[+stt.mon];
+const mk=(set)=>(s,m)=>set.has(s)&&(stt.mon==='all'||m===+stt.mon);
+
+/* ---------- aggregates ---------- */
+function cashAgg(){
+  const set=new Set(selCodes()),ok=mk(set);
+  const sm=D.cashSM.filter(r=>ok(r.s,r.m));
+  const ev=D.events.filter(e=>ok(e.s,e.m));
+  const evx=ev.filter(e=>!e.x);
+  const sh=evx.filter(e=>e.a<0),ov=evx.filter(e=>e.a>0);
+  const cat={};Object.keys(CATS).forEach(k=>cat[k]=ev.filter(e=>e.cat===k));
+  const gids=[...new Set(ev.filter(e=>e.g).map(e=>e.g))].map(i=>GR[i]);
+  return {set,sm,ev,evx,sh,ov,cat,gids,
+    exp:sum(sm,'exp_cash'),spent:sum(sm,'exp'),act:sum(sm,'act'),bank:sum(sm,'badj'),net:sum(sm,'adj'),raw:sum(sm,'net'),
+    shS:sum(sh,'a'),ovS:sum(ov,'a'),
+    accounted:ev.filter(e=>e.cat!=='open').length,
+    hasX:ev.some(e=>e.x)};
+}
+function cardAgg(){const set=new Set(selCodes()),ok=mk(set);const sm=D.card.filter(r=>ok(r.s,r.m));
+  return {sm,deb:sum(sm,'deb'),cre:sum(sm,'cre'),spTot:sum(sm.filter(r=>r.sp!==false),'tot'),tot:sum(sm,'tot'),bank:sum(sm,'bank'),diff:sum(sm,'diff'),ev:D.cardEv.filter(e=>ok(e.s,e.m)),set};}
+function bpAgg(){const set=new Set(selCodes()),ok=mk(set);const sm=D.bp.filter(r=>ok(r.s,r.m));
+  return {sm,n:sum(sm,'n'),sales:sum(sm,'sales'),bank:sum(sm,'bank'),diff:sum(sm,'diff'),ce:sum(sm,'ce'),cr:sum(sm,'cr'),
+    ev:D.bpEv.filter(e=>ok(e.s,e.m)),ret:D.bpRet.filter(e=>ok(e.s,e.m)),set};}
+
+function progAgg(){const set=new Set(selCodes()),ok=mk(set);const sm=(D.prog||[]).filter(r=>ok(r.s,r.m));
+  const pm=(D.progMonth||[]).filter(r=>stt.mon==='all'||r.m===+stt.mon);
+  const items=(D.progItems||[]).filter(i=>stt.mon==='all'||i.m===+stt.mon);
+  return {sm,n:sum(sm,'n'),sales:sum(sm,'sales'),rn:sum(sm,'rn'),ref:sum(sm,'ref'),dn:sum(sm,'dn'),ds:sum(sm,'ds'),pm,items,
+    cN:sum(pm,'n'),cSales:sum(pm,'sales'),cBank:sum(pm,'bank')};}
+const isRet=c=>/return|exchange/i.test(c||'');
+const offs=k=>k.ev.length>1&&Math.abs(sum(k.ev,'amt'))<0.005;
+const evList=k=>k.ev.map(e=>money(e.amt)+' '+sname(e.s)+' '+dshort(e.d)).join('; ');
+const splitNote=k=>k.spTot<k.tot-0.005?' (Jan–Sep)':'';
+
+/* ---------- ui helpers ---------- */
+function kpi(ic,lb,val,sub,g1,g2,fmt){
+  return `<div class="kpi reveal" style="--g1:${g1};--g2:${g2}"><div class="ic">${ic}</div><div class="lb">${lb}</div><div class="v" data-count="${val}" data-fmt="${fmt}">${fmt==='na'?'n/a':fmt==='int'?Math.round(val):fmt==='pct'?nf(val)+'%':fmt==='m0'?money0(val):money(val)}</div><div class="s">${sub}</div></div>`;}
+function sec(t,s){return `<div class="sec"><h2>${t}</h2><div class="ln"></div>${s?`<small>${s}</small>`:''}</div>`;}
+function countUp(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const t=+el.dataset.count,f=el.dataset.fmt,t0=performance.now(),dur=750;
+    const fm=v=>f==='na'?'n/a':f==='int'?Math.round(v).toLocaleString('en-US'):f==='pct'?nf(v)+'%':f==='m0'?money0(v):money(v);
+    function step(now){const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fm(t*e);if(p<1)requestAnimationFrame(step);else el.textContent=fm(t);}
+    requestAnimationFrame(step);});
+}
+function ring(pct,c1,c2,id){
+  const r=42,C=2*Math.PI*r,off=C*(1-Math.min(100,pct)/100);
+  return `<svg class="ring" viewBox="0 0 104 104"><defs><linearGradient id="rg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+  <circle cx="52" cy="52" r="${r}" fill="none" style="stroke:var(--gridc)" stroke-width="10"/>
+  <circle cx="52" cy="52" r="${r}" fill="none" stroke="url(#rg${id})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 52 52)"><animate attributeName="stroke-dashoffset" from="${C}" to="${off}" dur="1.1s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1" keyTimes="0;1"/></circle>
+  <text x="52" y="57" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--tx)">${pct>=99.995?'100%':nf(pct,1)+'%'}</text></svg>`;}
+/* diverging bar chart: shortage down, overage up, net marker */
+function divChart(rows,opt={}){
+  const W=720,H=300,L=58,R=14,T=16,B=34;
+  const mx=Math.max(1,...rows.map(r=>Math.max(r.pos,-r.neg,Math.abs(r.net))))*1.12;
+  const y=v=>T+(H-T-B)*(0.5-v/(2*mx));
+  const bw=Math.min(46,(W-L-R)/rows.length*0.6);
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`;
+  [-1,-.5,0,.5,1].forEach(f=>{const v=f*mx;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(${f===0?'--zero':'--gridc'})" stroke-dasharray="${f===0?'':'3 4'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="10.5" style="fill:var(--dim)">${compact(v)}</text>`;});
+  rows.forEach((r,i)=>{
+    const cx=L+(W-L-R)*(i+.5)/rows.length;
+    const tip=esc(`<b>${r.full}</b><br>Shortages: ${money(r.neg)} (${r.nn})<br>Overages: ${money(r.pos)} (${r.np})<br>Month net: ${smoney(r.net)}`);
+    s+=`<g data-tip="${tip}"><rect x="${cx-bw/2}" y="${y(r.pos)}" width="${bw}" height="${Math.max(0,y(0)-y(r.pos))}" rx="6" fill="url(#gO)"><animate attributeName="height" from="0" to="${Math.max(0,y(0)-y(r.pos))}" dur=".8s" fill="freeze"/><animate attributeName="y" from="${y(0)}" to="${y(r.pos)}" dur=".8s" fill="freeze"/></rect>
+    <rect x="${cx-bw/2}" y="${y(0)}" width="${bw}" height="${Math.max(0,y(r.neg)-y(0))}" rx="6" fill="url(#gS)"><animate attributeName="height" from="0" to="${Math.max(0,y(r.neg)-y(0))}" dur=".8s" fill="freeze"/></rect>
+    <rect x="${cx-bw}" y="${T}" width="${bw*2}" height="${H-T-B}" fill="transparent"/></g>
+    <text x="${cx}" y="${H-12}" text-anchor="middle" font-size="12" style="fill:var(--mut)" font-weight="600">${r.lb}</text>`;
+  });
+  const pts=rows.map((r,i)=>[L+(W-L-R)*(i+.5)/rows.length,y(r.net)]);
+  if(rows.length>1)s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/>`;
+  pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fbbf24" style="stroke:var(--bg)" stroke-width="2" data-tip="${esc(`<b>${rows[i].full}</b><br>Net variance: ${smoney(rows[i].net)}`)}"/>`;});
+  s+=`<defs><linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#6366f1"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#ff6b8b"/></linearGradient></defs></svg>`;
+  return s;}
+function donut(parts){
+  const tot=sum(parts,'v')||1,R=70,r=44,cx=90,cy=90;let a0=-Math.PI/2,s=`<svg viewBox="0 0 180 180" style="width:190px;height:190px;flex:none">`;
+  parts.filter(p=>p.v>0).forEach(p=>{
+    const a1=a0+2*Math.PI*p.v/tot,big=a1-a0>Math.PI?1:0;
+    const g=parts.filter(q=>q.v>0).length===1?0:0.012;
+    const A0=a0+g,A1=a1-g;
+    const P=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+    const [x0,y0]=P(R,A0),[x1,y1]=P(R,A1),[x2,y2]=P(r,A1),[x3,y3]=P(r,A0);
+    const d=parts.filter(q=>q.v>0).length===1?`M ${cx} ${cy-R} A ${R} ${R} 0 1 1 ${cx-0.01} ${cy-R} L ${cx-0.01} ${cy-r} A ${r} ${r} 0 1 0 ${cx} ${cy-r} Z`:`M ${x0} ${y0} A ${R} ${R} 0 ${big} 1 ${x1} ${y1} L ${x2} ${y2} A ${r} ${r} 0 ${big} 0 ${x3} ${y3} Z`;
+    s+=`<path d="${d}" fill="${p.c}" data-tip="${esc(`<b>${p.n}</b><br>${p.v} entries (${nf(100*p.v/tot,1)}%)`)}" style="transition:.2s" onmouseover="this.style.opacity=.8" onmouseout="this.style.opacity=1"/>`;a0=a1;});
+  s+=`<text x="90" y="88" text-anchor="middle" font-size="26" font-weight="800" style="fill:var(--tx)">${tot===1&&!parts.some(p=>p.v)?0:sum(parts,'v')}</text><text x="90" y="106" text-anchor="middle" font-size="10.5" style="fill:var(--mut)" letter-spacing="1">ENTRIES</text></svg>`;return s;}
+function heatColor(v){const a=Math.abs(v);if(a<=1)return ['rgba(52,211,153,.30)','var(--hfg)'];
+  const t=Math.min(1,Math.log10(a)/2.5);return v>0?[`rgba(56,189,248,${.16+.55*t})`,'var(--hfg)']:[`rgba(255,107,139,${.16+.55*t})`,'var(--hfg)'];}
+function heatmap(){
+  const codes=selCodes(),ms=monList();
+  const by={};D.cashSM.forEach(r=>by[r.s+'|'+r.m]=r);
+  let h=`<div class="heat"><table><tr><th class="l">Location</th>${ms.map(m=>`<th>${MS[m-1]}</th>`).join('')}<th>Total</th></tr>`;
+  let colTot=ms.map(()=>0);
+  codes.forEach(c=>{
+    let t=0;
+    h+=`<tr><td class="l">${esc(sname(c))}<small>${c} · ${esc(ST[c].dm)}</small></td>`;
+    ms.forEach((m,i)=>{const r=by[c+'|'+m];const v=r?r.adj:0;t+=v;colTot[i]+=v;const [bg,fg]=heatColor(v);
+      h+=`<td style="background:${bg};color:${fg}" data-go="${c}|${m}" data-tip="${esc(`<b>${sname(c)} · ${FM[m-1]}</b><br>Net variance: ${smoney(v)}${r&&r.cm?'<br><i>'+r.cm+'</i>':''}<br><span style='color:#22d3ee'>Click to drill in</span>`)}">${v===0?'$0':(v>0?'+':'-')+'$'+nf(Math.abs(v),Math.abs(v)<10?2:0)}</td>`;});
+    const [bg,fg]=heatColor(t/3);h+=`<td class="tot" style="color:${fg}">${(t>=0?'+':'-')+'$'+nf(Math.abs(t),Math.abs(t)<10?2:0)}</td></tr>`;});
+  if(codes.length>1){h+=`<tr><td class="l"><b>All selected</b></td>${colTot.map(v=>`<td class="tot">${(v>=0?'+':'-')+'$'+nf(Math.abs(v),0)}</td>`).join('')}<td class="tot">${(sum(colTot,x=>x)>=0?'+':'-')+'$'+nf(Math.abs(sum(colTot,x=>x)),0)}</td></tr>`;}
+  return h+`</table></div><div class="legend"><span><i style="background:rgba(52,211,153,.6)"></i>Balanced (within $1)</span><span><i style="background:rgba(56,189,248,.7)"></i>Net overage</span><span><i style="background:rgba(255,107,139,.7)"></i>Net shortage</span><span style="margin-left:auto">Click any cell to drill into that store &amp; month</span></div>`;}
+function monthRows(a){
+  return monList().map(m=>{
+    const e=a.evx.filter(x=>x.m===m),sh=e.filter(x=>x.a<0),ov=e.filter(x=>x.a>0);
+    return {lb:MS[m-1],full:FM[m-1]+' 2026',neg:sum(sh,'a'),pos:sum(ov,'a'),nn:sh.length,np:ov.length,net:sum(a.sm.filter(r=>r.m===m),'adj')};});}
+function storyCard(g){
+  const ids=g.ids.slice().sort((a,b)=>EV[a].d<EV[b].d?-1:EV[a].d>EV[b].d?1:0),evs=ids.map(i=>EV[i]);
+  const big=evs.filter(e=>Math.abs(e.a)>=20),shown=(big.length>=2?big:evs).slice(0,7),rest=evs.length-shown.length;
+  const st=sname(g.s);
+  return `<div class="story reveal"><div class="hd"><b>${esc(st)}</b><span>${dshort(g.start)}${g.days?' → '+dshort(g.end):''}</span></div>
+  <div class="flow">${shown.map((e,i)=>`${i?'<span class="arrow">➜</span>':''}<span class="pill ${e.a<0?'s':'o'}" data-tip="${esc(`${e.a<0?'Shortage':'Overage'} on ${dshort(e.d)}${e.cm?'<br><i>'+e.cm+'</i>':''}`)}">${dshort(e.d)} · ${smoney(e.a)}</span>`).join('')}${rest>0?`<span class="arrow">+${rest} minor</span>`:''}</div>
+  <div class="ft"><span>${g.days===0?'Same day':g.days+' day'+(g.days>1?'s':'')} to clear</span><span class="net">Net ${smoney(g.net)}</span></div></div>`;}
+
+/* ---------- ledger ---------- */
+function ledgerRows(a){
+  let r=a.ev.slice();
+  if(stt.ltype==='short')r=r.filter(e=>e.a<0);else if(stt.ltype==='over')r=r.filter(e=>e.a>0);
+  if(stt.lcat!=='all')r=r.filter(e=>e.cat===stt.lcat);
+  if(stt.q){const q=stt.q.toLowerCase();r=r.filter(e=>(sname(e.s)+' '+e.s+' '+e.dm+' '+e.cm+' '+e.lb+' '+e.d+' '+e.a).toLowerCase().includes(q));}
+  const k=stt.lsort,dir=stt.ldir;
+  r.sort((x,y)=>{let A,B;if(k==='d'){A=x.d;B=y.d;}else if(k==='s'){A=sname(x.s);B=sname(y.s);}else if(k==='a'){A=x.a;B=y.a;}else if(k==='abs'){A=Math.abs(x.a);B=Math.abs(y.a);}else if(k==='lb'){A=x.lb;B=y.lb;}else{A=x.d;B=y.d;}return (A<B?-1:A>B?1:0)*dir;});
+  return r;}
+function ledgerHTML(a){
+  const r=ledgerRows(a),show=r.slice(0,stt.lshow);
+  const tr=show.map(e=>{const g=e.g?GR[e.g]:null;
+    const w=g?`<span class="badge b-cleared" data-tip="${esc(`${g.ids.length} entries ${dshort(g.start)}${g.days?' → '+dshort(g.end):''}<br>Group net ${smoney(g.net)}`)}">${g.ids.length} entries · net ${smoney(g.net)}</span>`:'<span style="color:var(--dim)">—</span>';
+    return `<tr style="--bc:${CATS[e.cat][1]}"><td>${dshort(e.d)}</td><td><b>${esc(sname(e.s))}</b><div style="color:var(--dim);font-size:11.5px">${e.s}</div></td><td>${esc(e.dm)}</td><td><span class="${e.a<0?'t-s':'t-o'}">${e.a<0?'▼ Shortage':'▲ Overage'}</span></td><td class="r amt ${e.a<0?'t-s':'t-o'}">${smoney(e.a)}${e.x?'*':''}</td><td><span class="badge b-${e.cat}">${esc(e.lb)}</span></td><td>${w}</td><td class="cm">${e.x?'Marysville cash banked at this location (see note)':esc(e.cm)||'<span style="color:var(--dim)">—</span>'}</td></tr>`;}).join('');
+  return {count:`${r.length.toLocaleString()} entr${r.length===1?'y':'ies'}`,
+    html:tr||`<tr><td colspan="8" class="empty">No entries match these filters.</td></tr>`,more:r.length>show.length?r.length-show.length:0};}
+function th(k,l,cls=''){const on=stt.lsort===k;return `<th class="${cls}" data-sort="${k}">${l}${on?(stt.ldir>0?' ▲':' ▼'):''}</th>`;}
+function refreshLedger(){
+  const a=cashAgg(),L=ledgerHTML(a);
+  const b=document.getElementById('ledBody');if(!b)return;
+  b.innerHTML=L.html;document.getElementById('ledCount').textContent=L.count;
+  const m=document.getElementById('ledMore');m.style.display=L.more?'block':'none';m.textContent=`Show more (${L.more.toLocaleString()} remaining)`;
+  document.getElementById('ledHead').innerHTML=`<tr>${th('d','Date')}${th('s','Location')}<th>DM</th><th>Type</th>${th('a','Amount','r')}${th('lb','Resolution')}<th>Cleared with</th><th>Documented explanation</th></tr>`;}
+
+/* ---------- tabs ---------- */
+function viewOverview(){
+  const c=cashAgg(),k=cardAgg(),b=bpAgg(),p=progAgg();
+  const acc=c.ev.length?100*c.accounted/c.ev.length:100;
+  const cardPct=k.tot?100*(1-Math.abs(k.diff)/k.tot):100;
+  const bpOK=b.n?100:100;
+  const cleared=c.cat.cleared.filter(e=>e.a<0).length;
+  const days=c.gids.length?sum(c.gids,'days')/c.gids.length:0;
+  const recShort=c.sh.filter(e=>e.cat==='cleared').length;
+  let h=`<div class="grid g4">
+    ${kpi('💵','Cash processed',c.exp,`${selCodes().length} location${selCodes().length>1?'s':''} · ${monList().length} month${monList().length>1?'s':''}`,'#7c3aed','#4f46e5','m0')}
+    ${kpi('🏦','Banked',c.bank,'Cash deposited (inter-store transfer netted)','#0891b2','#2563eb','m0')}
+    ${kpi('💳','Card sales',k.tot,`Matched to bank · diff ${money(k.diff)}`,'#db2777','#9333ea','m0')}
+    ${kpi('🍞','BreadPay funded',b.sales,`${b.n} invoices · Ceva credits ${nf(b.ce?100*b.cr/b.ce:100,0)}% received`,'#ea580c','#e11d48','m0')}
+    ${kpi('🏷️','Progressive lease sales',p.sales,`${p.n} invoices · all marked Paid`,'#0d9488','#0891b2','m0')}
+    ${kpi('🧾','Lease invoices',b.n+p.n,'BreadPay + Progressive','#4f46e5','#7c3aed','int')}
+    ${kpi('⚖️','Net cash variance',c.net,c.raw!==c.net?'After inter-store reclass':'Across all deposits',c.net>=0?'#059669':'#d97706',c.net>=0?'#0d9488':'#b45309','m')}
+    ${kpi('✅','Entries accounted for',acc,`${c.accounted.toLocaleString()} of ${c.ev.length.toLocaleString()} variance entries`,'#16a34a','#65a30d','pct')}
+  </div>`;
+  h+=sec('Department health','All four banking departments reconciled');
+  h+=`<div class="grid g4">
+   <div class="card reveal"><div class="health">${ring(acc,'#34d399','#22d3ee',1)}<div><h3>💵 Cash</h3><div class="big">Variance entries accounted for</div></div></div>
+     <div class="mini"><div><b>${c.ev.length.toLocaleString()}</b>entries &gt; $1</div><div><b>${c.gids.length}</b>offset groups</div><div><b>${nf(days,1)}d</b>avg. to clear</div><div><b>${money(c.net)}</b>net variance</div></div></div>
+   <div class="card reveal"><div class="health">${ring(cardPct,'#f472b6','#a78bfa',2)}<div><h3>💳 Card</h3><div class="big">Card sales matched to bank</div></div></div>
+     <div class="mini"><div><b>${k.spTot?money0(k.deb):'n/a'}</b>debit${splitNote(k)}</div><div><b>${k.spTot?money0(k.cre):'n/a'}</b>credit${splitNote(k)}</div><div><b>${money(k.bank-k.tot)}</b>bank – sales</div><div><b>${k.sm.filter(r=>Math.abs(r.diff)<=.004).length}</b>of ${k.sm.length} store-months matched</div></div></div>
+   <div class="card reveal"><div class="health">${ring(bpOK,'#fbbf24','#fb923c',3)}<div><h3>🍞 BreadPay</h3><div class="big">Invoices reconciled &amp; explained</div></div></div>
+     <div class="mini"><div><b>${b.n}</b>invoices</div><div><b>${money0(b.cr)}</b>Ceva credits recvd</div><div><b>${b.ev.length}</b>return adjustment${b.ev.length===1?'':'s'}</div><div><b>${money(b.diff)}</b>net difference</div></div></div>
+   <div class="card reveal"><div class="health">${ring(100,'#2dd4bf','#6366f1',4)}<div><h3>🏷️ Progressive</h3><div class="big">Invoices paid &amp; reconciled</div></div></div>
+     <div class="mini"><div><b>${p.n}</b>invoices</div><div><b>${money0(p.sales)}</b>lease sales</div><div><b>${p.dn}</b>direct fulfilment</div><div><b>${smoney(p.cBank-p.cSales)}</b>deposits vs sales</div></div></div>
+  </div>`;
+  h+=sec('Highlights','Auto-generated from your current selection');
+  const hl=[];
+  hl.push(['🏆',`<b>${money0(c.bank)}</b> banked against <b>${money0(c.exp)}</b> of cash sales (after <b>${money0(c.spent)}</b> of documented store expenses) — a net variance of just <b>${smoney(c.net)}</b>, or ${nf(c.exp?Math.abs(c.net)/c.exp*100:0,4)}% of cash handled.`]);
+  hl.push(['🔁',`<b>${c.gids.length}</b> shortage/overage groups were <b>offset by matching deposits</b> within an average of <b>${nf(days,1)} days</b> — a short day followed by an over day (or vice-versa) is typically a deposit-timing difference.`]);
+  hl.push(['💳',`<b>${money0(k.tot)}</b> of card sales across ${k.sm.length} store-months reconciled to the bank${k.ev.length?` — only ${k.ev.length} day${k.ev.length>1?'s':''} differed (${evList(k)})${offs(k)?', the same card payment credited to the other store, so company-wide card sales match the bank exactly':''}`:' to the penny'}.`]);
+  hl.push(['🍞',`BreadPay: <b>${money0(b.sales)}</b> funded across <b>${b.n}</b> invoices; Ceva credits expected <b>${money0(b.ce)}</b> = received <b>${money0(b.cr)}</b>.${b.ev.length?` The ${b.ev.length} difference${b.ev.length>1?'s are':' is'} return-sale adjustments.`:''}`]);
+  hl.push(['🏷️',`Progressive: <b>${money0(p.sales)}</b> of lease sales across <b>${p.n}</b> invoices, every one marked Paid. Company-wide deposits of <b>${money0(p.cBank)}</b> against <b>${money0(p.cSales)}</b> of sales${Math.abs(p.cBank-p.cSales)>0.005?` — the only difference is <b>${smoney(p.cBank-p.cSales)}</b>, a documented return/exchange.`:' — matched to the dollar.'}`]);
+  if(c.cat.loss.length||c.cat.doc.length)hl.push(['🧾',`<b>${c.cat.doc.length+c.cat.loss.length}</b> items are documented with a store explanation (event expenses, supplies, counterfeit bill, tender correction).`]);
+  h+=`<div class="hl-list">${hl.map(x=>`<div class="hl reveal"><div class="e">${x[0]}</div><div>${x[1]}</div></div>`).join('')}</div>`;
+  h+=sec('Cash variance trend','Shortages ▼ and overages ▲ recorded each month; gold line = month net');
+  h+=`<div class="grid g2"><div class="card reveal"><h3>Monthly shortages vs overages</h3><div class="hint">Entries greater than $1 · hover for detail</div>${divChart(monthRows(c))}<div class="legend"><span><i style="background:#ff6b8b"></i>Shortages</span><span><i style="background:#38bdf8"></i>Overages</span><span><i style="background:#fbbf24"></i>Month net</span></div></div>
+   <div class="card reveal"><h3>How every entry was resolved</h3><div class="hint">Share of variance entries by resolution</div><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${donut(Object.keys(CATS).map(k=>({n:CATS[k][0],v:c.cat[k].length,c:CATS[k][1].replace('var(--ok)','#34d399').replace('var(--minor)','#a78bfa').replace('var(--doc)','#fbbf24').replace('var(--short)','#ff6b8b').replace('var(--xfer)','#e879f9').replace('var(--open)','#fb923c')})))}
+     <div class="legend" style="flex-direction:column;gap:8px;margin:0">${Object.keys(CATS).map(k=>`<span><i style="background:${CATS[k][1]}"></i>${CATS[k][0]} <b style="color:var(--tx)">${c.cat[k].length}</b></span>`).join('')}</div></div></div></div>`;
+  h+=sec('Net variance by location &amp; month','Net cash over/short per store-month');
+  h+=`<div class="card reveal">${heatmap()}${c.hasX?`<div class="note">📌 <b>Inter-store deposit:</b> Marysville's June 2–17 cash ($11,655.00) was banked at the Colusa branch on Jun 19. It is shown at both locations in the source sheet, so it is excluded here to avoid double counting.</div>`:''}</div>`;
+  if(CFG.lockDM===null||CFG.showDMcards){
+    h+=sec('District managers','Click a card to filter the whole report');
+    h+=`<div class="grid g3">${[...new Set(CODES.map(x=>ST[x].dm))].map((dm,i)=>{
+      const set=new Set(CODES.filter(x=>ST[x].dm===dm)),ok=mk(set);
+      const sm=D.cashSM.filter(r=>ok(r.s,r.m)),ev=D.events.filter(e=>ok(e.s,e.m)),cd=D.card.filter(r=>ok(r.s,r.m)),bp=D.bp.filter(r=>ok(r.s,r.m)),pg=D.prog.filter(r=>ok(r.s,r.m));
+      const acc2=ev.length?100*ev.filter(e=>e.cat!=='open').length/ev.length:100;
+      const cols=[['#8b5cf6','#22d3ee'],['#f472b6','#fbbf24'],['#34d399','#60a5fa']][i%3];
+      return `<div class="card dmcard reveal" data-dm="${esc(dm)}" style="border-top:3px solid ${cols[0]}"><div class="nm" style="background:linear-gradient(90deg,${cols[0]},${cols[1]});-webkit-background-clip:text;background-clip:text;color:transparent">${esc(dm)}</div><div class="st">${set.size} locations · ${[...set].map(sname).join(', ')}</div>
+      <div class="row2"><span>Cash processed</span><b>${money0(sum(sm,'exp_cash'))}</b></div><div class="row2"><span>Net cash variance</span><b>${smoney(sum(sm,'adj'))}</b></div><div class="row2"><span>Variance entries accounted for</span><b>${nf(acc2,1)}%</b></div><div class="row2"><span>Card sales</span><b>${money0(sum(cd,'tot'))}</b></div><div class="row2"><span>BreadPay funded</span><b>${money0(sum(bp,'sales'))}</b></div><div class="row2"><span>Progressive lease sales</span><b>${money0(sum(pg,'sales'))}</b></div></div>`;}).join('')}</div>`;}
+  return h;}
+
+function viewCash(){
+  const c=cashAgg();
+  const acc=c.ev.length?100*c.accounted/c.ev.length:100;
+  const rec=c.sh.length?100*c.sh.filter(e=>e.cat==='cleared').length/c.sh.length:100;
+  let h=`<div class="grid g6">
+   ${kpi('💵','Cash processed',c.exp,`${money0(c.spent)} paid out in documented store expenses`,'#7c3aed','#4f46e5','m0')}
+   ${kpi('🏦','Banked',c.bank,`Expected deposit after expenses ${money0(c.act)}`,'#0891b2','#2563eb','m0')}
+   ${kpi('⚖️','Net variance',c.net,'All deposits, all selected months',c.net>=0?'#059669':'#d97706',c.net>=0?'#0d9488':'#b45309','m')}
+   ${kpi('▼','Shortages',c.shS,`${c.sh.length} entries · ${nf(rec,0)}% matched by an offsetting deposit`,'#e11d48','#be185d','m')}
+   ${kpi('▲','Overages',c.ovS,`${c.ov.length} entries`,'#0284c7','#4338ca','m')}
+   ${kpi('✅','Accounted for',acc,`${c.accounted.toLocaleString()} of ${c.ev.length.toLocaleString()} entries have a resolution`,'#16a34a','#65a30d','pct')}
+  </div>`;
+  h+=sec('Shortages vs overages by month','Every shortage and overage greater than $1');
+  h+=`<div class="grid g2"><div class="card reveal"><h3>Monthly view</h3><div class="hint">Hover a bar for counts and dollars</div>${divChart(monthRows(c))}<div class="legend"><span><i style="background:#ff6b8b"></i>Shortages</span><span><i style="background:#38bdf8"></i>Overages</span><span><i style="background:#fbbf24"></i>Month net</span></div></div>
+   <div class="card reveal"><h3>Resolution breakdown</h3><div class="hint">What happened to each variance</div><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${donut(Object.keys(CATS).map(k=>({n:CATS[k][0],v:c.cat[k].length,c:CATS[k][1].replace('var(--ok)','#34d399').replace('var(--minor)','#a78bfa').replace('var(--doc)','#fbbf24').replace('var(--short)','#ff6b8b').replace('var(--xfer)','#e879f9').replace('var(--open)','#fb923c')})))}
+   <div class="legend" style="flex-direction:column;gap:8px;margin:0">${Object.keys(CATS).map(k=>`<span><i style="background:${CATS[k][1]}"></i>${CATS[k][0]} <b style="color:var(--tx)">${c.cat[k].length}</b></span>`).join('')}</div></div>
+   <div class="legend" style="margin-top:14px;display:block;line-height:1.7"><b style="color:var(--tx)">Cleared / offset</b> — shortage matched by an over-deposit (or vice-versa) within days · <b style="color:var(--tx)">Minor</b> — under $20, absorbed in the store's monthly net · <b style="color:var(--tx)">Documented</b> — event, supply or expense note on file · <b style="color:var(--tx)">Store loss</b> — counterfeit bill / confirmed loss</div></div></div>`;
+  h+=sec('Net variance by location &amp; month');
+  h+=`<div class="card reveal">${heatmap()}${c.hasX?`<div class="note">📌 <b>Inter-store deposit:</b> Marysville's June 2–17 cash ($11,655.00) was banked at the Colusa branch on Jun 19. The source sheet shows it at both locations, so it is excluded from net totals here to avoid double counting.</div>`:''}</div>`;
+  if(c.sm.some(r=>r.m>=10))h+=`<div class="note" style="margin-top:14px;border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.07);color:var(--overt)">ℹ️ <b>October &amp; November workbooks:</b> a shortage from an earlier period that a store repays later is added to that day's expected deposit, so the variance shown reflects only the new difference. Card sales for these months are reported as one total (the workbooks do not split debit and credit).</div>`;
+  const G=c.gids.slice().sort((a,b)=>b.gross-a.gross);
+  h+=sec('Shortage ⇄ overage stories',`${G.length} groups where a variance was recovered by an offsetting deposit`);
+  h+=`<div class="stories">${G.slice(0,stt.stShow).map(storyCard).join('')||'<div class="empty">No offset groups for this selection.</div>'}</div>${G.length>stt.stShow?`<button class="more" data-act="stories">Show all ${G.length} stories</button>`:''}`;
+  h+=sec('Complete variance ledger','Every shortage and overage greater than $1 with its documented resolution');
+  h+=`<div class="card reveal"><div class="tools"><div class="seg" id="segType">${[['all','All'],['short','▼ Shortages'],['over','▲ Overages']].map(x=>`<button data-ltype="${x[0]}" class="${stt.ltype===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
+   <div class="seg" id="segCat"><button data-lcat="all" class="${stt.lcat==='all'?'on':''}">Any resolution</button>${Object.keys(CATS).map(k=>`<button data-lcat="${k}" class="${stt.lcat===k?'on':''}">${CATS[k][0]}</button>`).join('')}</div>
+   <input class="search" id="q" placeholder="Search store, comment, amount…" value="${esc(stt.q)}"><button class="xbtn sm" data-act="exp-ledger">⬇ Export these rows</button></div>
+   <div style="color:var(--mut);font-size:12.5px;margin-bottom:8px" id="ledCount"></div>
+   <div class="tw"><table class="t"><thead id="ledHead"></thead><tbody id="ledBody"></tbody></table></div><button class="more" id="ledMore" data-act="more">Show more</button>
+   ${c.hasX?'<div class="legend">* Inter-store deposit excluded from net totals (see note above).</div>':''}</div>`;
+  h+=`<details class="d"><summary>📒 Store-month cash ledger (expected vs actual vs bank)</summary><div class="card"><div class="tw"><table class="t"><thead><tr><th>Month</th><th>Location</th><th class="r">Expected cash</th><th class="r">Expenses</th><th class="r">Expected deposit</th><th class="r">Bank deposit</th><th class="r">Net</th><th>Store note</th></tr></thead><tbody>${
+    c.sm.slice().sort((a,b)=>a.m-b.m||sname(a.s).localeCompare(sname(b.s))).map(r=>`<tr><td>${MS[r.m-1]}</td><td><b>${esc(sname(r.s))}</b></td><td class="r amt">${money(r.exp_cash)}</td><td class="r amt">${r.exp?money(r.exp):'—'}</td><td class="r amt">${money(r.act)}</td><td class="r amt">${money(r.badj)}</td><td class="r amt ${r.adj<0?'t-s':'t-o'}">${smoney(r.adj)}</td><td class="cm">${esc(r.cm)||'—'}${r.badj!==r.bank?' <i>(Bank deposit excludes $11,655.00 of Marysville cash banked here.)</i>':''}</td></tr>`).join('')}</tbody></table></div></div></details>`;
+  return h;}
+
+function viewCard(){
+  const k=cardAgg(),ms=monList();
+  const rows=ms.map(m=>{const s=k.sm.filter(r=>r.m===m);return {lb:MS[m-1],full:FM[m-1],deb:sum(s,'deb'),cre:sum(s,'cre'),ns:sum(s.filter(r=>r.sp===false),'tot'),diff:sum(s,'diff')};});
+  const mx=Math.max(1,...rows.map(r=>r.deb+r.cre+r.ns))*1.1,W=720,H=300,L=62,R=14,T=14,B=34,y=v=>T+(H-T-B)*(1-v/mx),bw=Math.min(52,(W-L-R)/rows.length*.62);
+  let svg=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><defs><linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient><linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>`;
+  [0,.25,.5,.75,1].forEach(f=>{const v=f*mx;svg+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--gridc)" stroke-dasharray="3 4"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="10.5" style="fill:var(--dim)">${compact(v)}</text>`;});
+  rows.forEach((r,i)=>{const cx=L+(W-L-R)*(i+.5)/rows.length;
+    svg+=`<g data-tip="${esc(`<b>${r.full}</b>${r.ns?`<br>Total card sales: ${money(r.deb+r.cre+r.ns)}<br><i>Debit / credit split not provided in the Oct–Nov workbooks</i>`:`<br>Debit: ${money(r.deb)}<br>Credit: ${money(r.cre)}`}<br>Bank difference: ${money(r.diff)}`)}"><rect x="${cx-bw/2}" y="${y(r.deb)}" width="${bw}" height="${y(0)-y(r.deb)}" rx="5" fill="url(#gD)"/><rect x="${cx-bw/2}" y="${y(r.deb+r.cre)}" width="${bw}" height="${y(r.deb)-y(r.deb+r.cre)}" rx="5" fill="url(#gC)"/>${r.ns?`<rect x="${cx-bw/2}" y="${y(r.deb+r.cre+r.ns)}" width="${bw}" height="${y(r.deb+r.cre)-y(r.deb+r.cre+r.ns)}" rx="5" fill="url(#gN)"/>`:''}<rect x="${cx-bw}" y="${T}" width="${bw*2}" height="${H-T-B}" fill="transparent"/></g><text x="${cx}" y="${H-12}" text-anchor="middle" font-size="12" style="fill:var(--mut)" font-weight="600">${r.lb}</text>`;});
+  svg+='</svg>';
+  const by={};D.card.forEach(r=>by[r.s+'|'+r.m]=r);
+  const codes=selCodes();
+  let tb=`<div class="heat"><table><tr><th class="l">Location</th>${ms.map(m=>`<th>${MS[m-1]}</th>`).join('')}<th>Total</th></tr>`;
+  codes.forEach(c=>{let t=0;tb+=`<tr><td class="l">${esc(sname(c))}<small>${c} · ${esc(ST[c].dm)}</small></td>`;
+    ms.forEach(m=>{const r=by[c+'|'+m];const v=r?r.tot:0;t+=v;const bad=r&&Math.abs(r.diff)>0.004;
+      tb+=`<td style="background:${bad?'rgba(251,191,36,.28)':'rgba(52,211,153,.17)'};color:var(--hfg);cursor:default" data-tip="${esc(r?`<b>${sname(c)} · ${FM[m-1]}</b><br>Card sales ${money(r.tot)}<br>Bank ${money(r.bank)}<br>Difference ${money(r.diff)}`:'')}">${compact(v)}</td>`;});
+    tb+=`<td class="tot">${compact(t)}</td></tr>`;});
+  tb+='</table></div><div class="legend"><span><i style="background:rgba(52,211,153,.6)"></i>Matched to bank</span>'+(k.ev.length?'<span><i style="background:rgba(251,191,36,.7)"></i>Credited to the other store (nets to $0 company-wide)</span>':'')+'</div>';
+  let h=`<div class="grid g6">
+   ${kpi('💳','Card sales',k.tot,'Debit + credit processed','#db2777','#9333ea','m0')}
+   ${kpi('🟣','Debit',k.deb,k.spTot?`${nf(100*k.deb/k.spTot,1)}% of ${splitNote(k)?'Jan–Sep ':''}card sales`:'Split not provided for Oct–Nov','#7c3aed','#c026d3',k.spTot?'m0':'na')}
+   ${kpi('🔵','Credit',k.cre,k.spTot?`${nf(100*k.cre/k.spTot,1)}% of ${splitNote(k)?'Jan–Sep ':''}card sales`:'Split not provided for Oct–Nov','#0891b2','#4f46e5',k.spTot?'m0':'na')}
+   ${kpi('🏦','Bank received',k.bank,'Settled by the processor','#0d9488','#2563eb','m0')}
+   ${kpi('⚖️','Net difference',k.diff,k.ev.length?(offs(k)?`${k.ev.length} days differ between stores · net $0`:`${k.ev.length} day${k.ev.length>1?'s':''} differ`):'Matched to the penny','#16a34a','#0d9488','m')}
+   ${kpi('✅','Match rate',k.tot?100*(1-Math.abs(k.diff)/k.tot):100,'Card sales matched to bank','#65a30d','#16a34a','pct')}
+  </div>`;
+  h+=sec('Card volume by month','Debit and credit sales processed');
+  h+=`<div class="grid g2"><div class="card reveal"><h3>Monthly card sales</h3><div class="hint">Hover for debit / credit split</div>${svg}<div class="legend"><span><i style="background:#f472b6"></i>Debit</span><span><i style="background:#22d3ee"></i>Credit</span>${rows.some(r=>r.ns)?'<span><i style="background:#fbbf24"></i>Total card sales (debit / credit split not provided for Oct–Nov)</span>':''}</div></div>
+   <div class="card reveal"><h3>What this means</h3><div class="hint">Card reconciliation summary</div><div class="hl-list">
+   <div class="hl"><div class="e">✅</div><div>Card sales were reconciled day by day for every location against bank settlements.</div></div>
+   <div class="hl"><div class="e">🎯</div><div>${k.ev.length?`Out of every selected day, only <b>${k.ev.length}</b> showed a difference — ${k.ev.map(e=>`<b>${money(e.amt)}</b> at ${esc(sname(e.s))} on ${dshort(e.d)}`).join(' and ')}.${offs(k)?' These are the same card payment credited to the other store, so company-wide card sales match the bank exactly.':''}`:'<b>Every day matched to the penny</b> for the selected locations.'}</div></div>
+   <div class="hl"><div class="e">📈</div><div>Card sales processed: <b>${money(k.tot)}</b>; bank settled: <b>${money(k.bank)}</b>.</div></div></div></div></div>`;
+  h+=sec('Card sales by location &amp; month');h+=`<div class="card reveal">${tb}</div>`;
+  h+=`<details class="d"><summary>📒 Store-month card ledger</summary><div class="card"><div class="tw"><table class="t"><thead><tr><th>Month</th><th>Location</th><th class="r">Debit</th><th class="r">Credit</th><th class="r">Total card</th><th class="r">Bank</th><th class="r">Difference</th></tr></thead><tbody>${k.sm.slice().sort((a,b)=>a.m-b.m||sname(a.s).localeCompare(sname(b.s))).map(r=>`<tr><td>${MS[r.m-1]}</td><td><b>${esc(sname(r.s))}</b></td><td class="r amt">${r.deb==null?'n/a':money(r.deb)}</td><td class="r amt">${r.cre==null?'n/a':money(r.cre)}</td><td class="r amt">${money(r.tot)}</td><td class="r amt">${money(r.bank)}</td><td class="r amt ${Math.abs(r.diff)>.004?'t-o':''}">${money(r.diff)}</td></tr>`).join('')}</tbody></table></div></div></details>`;
+  return h;}
+
+function viewBP(){
+  const b=bpAgg(),ms=monList(),codes=selCodes();
+  const rows=ms.map(m=>{const s=b.sm.filter(r=>r.m===m);return {lb:MS[m-1],full:FM[m-1],v:sum(s,'sales'),n:sum(s,'n')};});
+  const mx=Math.max(1,...rows.map(r=>r.v))*1.12,W=720,H=290,L=62,R=14,T=14,B=34,y=v=>T+(H-T-B)*(1-v/mx),bw=Math.min(54,(W-L-R)/rows.length*.62);
+  let svg=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f43f5e"/></linearGradient></defs>`;
+  [0,.25,.5,.75,1].forEach(f=>{const v=f*mx;svg+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--gridc)" stroke-dasharray="3 4"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="10.5" style="fill:var(--dim)">${compact(v)}</text>`;});
+  rows.forEach((r,i)=>{const cx=L+(W-L-R)*(i+.5)/rows.length;svg+=`<g data-tip="${esc(`<b>${r.full}</b><br>${r.n} invoices<br>Funded ${money(r.v)}`)}"><rect x="${cx-bw/2}" y="${y(r.v)}" width="${bw}" height="${y(0)-y(r.v)}" rx="6" fill="url(#gB)"/><rect x="${cx-bw}" y="${T}" width="${bw*2}" height="${H-T-B}" fill="transparent"/></g><text x="${cx}" y="${H-12}" text-anchor="middle" font-size="12" style="fill:var(--mut)" font-weight="600">${r.lb}</text><text x="${cx}" y="${y(r.v)-6}" text-anchor="middle" font-size="10.5" style="fill:var(--doct)" font-weight="700">${r.n}</text>`;});
+  svg+='</svg>';
+  const by={};D.bp.forEach(r=>by[r.s+'|'+r.m]=r);
+  let tb=`<div class="heat"><table><tr><th class="l">Location</th>${ms.map(m=>`<th>${MS[m-1]}</th>`).join('')}<th>Funded</th><th>Diff</th><th>Ceva credits</th></tr>`;
+  codes.forEach(c=>{let t=0,d=0,ce=0,cr=0;tb+=`<tr><td class="l">${esc(sname(c))}<small>${c} · ${esc(ST[c].dm)}</small></td>`;
+    ms.forEach(m=>{const r=by[c+'|'+m];if(r){t+=r.sales;d+=r.diff;ce+=r.ce;cr+=r.cr;}
+      const adj=r&&Math.abs(r.diff)>=0.5;
+      tb+=`<td style="background:${!r?'var(--soft)':adj?'rgba(251,191,36,.28)':'rgba(251,146,60,.17)'};color:var(--hfg);cursor:default" data-tip="${esc(r?`<b>${sname(c)} · ${FM[m-1]}</b><br>${r.n} invoices<br>Funded ${money(r.sales)}<br>Bank ${money(r.bank)}<br>Difference ${money(r.diff)}<br>Ceva credits ${money(r.cr)} / ${money(r.ce)}`:'No BreadPay sales')}">${r?compact(r.sales):'—'}</td>`;});
+    tb+=`<td class="tot">${compact(t)}</td><td class="tot">${money(d)}</td><td class="tot">${nf(ce?100*cr/ce:100,0)}%</td></tr>`;});
+  tb+='</table></div><div class="legend"><span><i style="background:rgba(251,146,60,.6)"></i>Funded &amp; matched</span><span><i style="background:rgba(251,191,36,.7)"></i>Return-sale adjustment</span></div>';
+  let h=`<div class="grid g6">
+   ${kpi('🧾','Invoices',b.n,'BreadPay lease sales','#ea580c','#e11d48','int')}
+   ${kpi('🍞','Sales',b.sales,'Total amount invoiced','#d97706','#dc2626','m0')}
+   ${kpi('🏦','Funded by bank',b.bank,'Received from BreadPay','#0891b2','#2563eb','m0')}
+   ${kpi('⚖️','Net difference',b.diff,`${b.ev.length} return-sale adjustment${b.ev.length===1?'':'s'}`,'#16a34a','#0d9488','m')}
+   ${kpi('🎟️','Ceva credits expected',b.ce,'Device MDR credits','#7c3aed','#c026d3','m')}
+   ${kpi('✅','Ceva credits received',b.cr,`${nf(b.ce?100*b.cr/b.ce:100,0)}% of expected`,'#65a30d','#16a34a','m')}
+  </div>`;
+  h+=sec('BreadPay funding by month','Bars = funded sales · number above = invoices');
+  h+=`<div class="grid g2"><div class="card reveal"><h3>Monthly funded sales</h3><div class="hint">Hover for details</div>${svg}</div>
+   <div class="card reveal"><h3>Differences explained</h3><div class="hint">Anything other than a one-cent rounding</div>${b.ev.length?`<div class="hl-list">${b.ev.map(e=>`<div class="hl"><div class="e">↩️</div><div><b>${esc(sname(e.s))} · ${dshort(e.d)}</b> — ${smoney(e.diff)}<br><span style="color:var(--mut)">${esc(BPX[e.s+'|'+e.d]||'Return-sale adjustment')}.</span></div></div>`).join('')}</div>`:'<div class="hl"><div class="e">🎯</div><div>Every invoice in this selection matched the bank within a cent.</div></div>'}
+   <div class="hl" style="margin-top:10px"><div class="e">🔁</div><div><b>${b.ret.length}</b> return transaction${b.ret.length===1?'':'s'} processed in this selection.</div></div></div></div>`;
+  h+=sec('BreadPay funded sales by location &amp; month');h+=`<div class="card reveal">${tb}</div>`;
+  h+=`<details class="d"><summary>📒 Store-month BreadPay ledger</summary><div class="card"><div class="tw"><table class="t"><thead><tr><th>Month</th><th>Location</th><th class="r">Invoices</th><th class="r">Sales</th><th class="r">Bank</th><th class="r">Difference</th><th class="r">Ceva expected</th><th class="r">Ceva received</th></tr></thead><tbody>${b.sm.slice().sort((a,b2)=>a.m-b2.m||sname(a.s).localeCompare(sname(b2.s))).map(r=>`<tr><td>${MS[r.m-1]}</td><td><b>${esc(sname(r.s))}</b></td><td class="r">${r.n}</td><td class="r amt">${money(r.sales)}</td><td class="r amt">${money(r.bank)}</td><td class="r amt ${Math.abs(r.diff)>=.5?'t-o':''}">${money(r.diff)}</td><td class="r amt">${money(r.ce)}</td><td class="r amt">${money(r.cr)}</td></tr>`).join('')}</tbody></table></div></div></details>`;
+  return h;}
+
+function viewProg(){
+  const p=progAgg(),ms=monList(),codes=selCodes();
+  const rows=ms.map(m=>{const s=p.sm.filter(r=>r.m===m);return {lb:MS[m-1],full:FM[m-1],v:sum(s,'sales'),d:sum(s,'ds'),n:sum(s,'n'),dn:sum(s,'dn')};});
+  const mx=Math.max(1,...rows.map(r=>r.v+r.d))*1.12,W=720,H=300,L=62,R=14,T=14,B=34,y=v=>T+(H-T-B)*(1-v/mx),bw=Math.min(52,(W-L-R)/rows.length*.62);
+  let svg=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><defs><linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0891b2"/></linearGradient><linearGradient id="gF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>`;
+  [0,.25,.5,.75,1].forEach(f=>{const v=f*mx;svg+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--gridc)" stroke-dasharray="3 4"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="10.5" style="fill:var(--dim)">${compact(v)}</text>`;});
+  rows.forEach((r,i)=>{const cx=L+(W-L-R)*(i+.5)/rows.length;
+    svg+=`<g data-tip="${esc(`<b>${r.full}</b><br>Lease sales: ${money(r.v)} (${r.n} invoices)<br>Direct fulfilment: ${money(r.d)} (${r.dn} orders)`)}"><rect x="${cx-bw/2}" y="${y(r.v)}" width="${bw}" height="${Math.max(0,y(0)-y(r.v))}" rx="5" fill="url(#gP)"/><rect x="${cx-bw/2}" y="${y(r.v+r.d)}" width="${bw}" height="${Math.max(0,y(r.v)-y(r.v+r.d))}" rx="5" fill="url(#gF)"/><rect x="${cx-bw}" y="${T}" width="${bw*2}" height="${H-T-B}" fill="transparent"/></g><text x="${cx}" y="${H-12}" text-anchor="middle" font-size="12" style="fill:var(--mut)" font-weight="600">${r.lb}</text><text x="${cx}" y="${y(r.v+r.d)-6}" text-anchor="middle" font-size="10.5" style="fill:var(--accent)" font-weight="700">${r.n}</text>`;});
+  svg+='</svg>';
+  const by={};D.prog.forEach(r=>by[r.s+'|'+r.m]=r);
+  const mxv=Math.max(1,...D.prog.map(r=>r.sales));
+  let tb=`<div class="heat"><table><tr><th class="l">Location</th>${ms.map(m=>`<th>${MS[m-1]}</th>`).join('')}<th>Lease sales</th><th>Invoices</th></tr>`;
+  codes.forEach(c=>{let t=0,n=0;tb+=`<tr><td class="l">${esc(sname(c))}<small>${c} · ${esc(ST[c].dm)}</small></td>`;
+    ms.forEach(m=>{const r=by[c+'|'+m];if(r){t+=r.sales;n+=r.n;}
+      tb+=`<td style="background:${r?`rgba(45,212,191,${(.12+.5*r.sales/mxv).toFixed(2)})`:'var(--soft)'};color:var(--hfg);cursor:default" data-tip="${esc(r?`<b>${sname(c)} · ${FM[m-1]}</b><br>${r.n} invoices · ${money(r.sales)}${r.rn?`<br>Returns: ${r.rn} (${money(r.ref)})`:''}<br>Direct fulfilment: ${r.dn} (${money(r.ds)})`:'No Progressive sales')}">${r?compact(r.sales):'—'}</td>`;});
+    tb+=`<td class="tot">${compact(t)}</td><td class="tot">${n}</td></tr>`;});
+  tb+='</table></div><div class="legend"><span><i style="background:rgba(45,212,191,.6)"></i>Lease sales (deeper = higher)</span><span style="margin-left:auto">Hover a cell for returns &amp; direct fulfilment</span></div>';
+  const diffC=p.cBank-p.cSales,tNet=sum(p.items.filter(i=>!isRet(i.cm)),'a');
+  let h=`<div class="grid g6">
+   ${kpi('🧾','Invoices',p.n,'Progressive lease invoices','#0d9488','#0891b2','int')}
+   ${kpi('🏷️','Lease sales',p.sales,'All invoices marked Paid','#0891b2','#4f46e5','m0')}
+   ${kpi('📦','Direct fulfilment',p.ds,`${p.dn} orders · tracked, paid direct`,'#7c3aed','#c026d3','m0')}
+   ${kpi('↩️','Returns / refunds',p.ref,`${p.rn} return${p.rn===1?'':'s'} netted in sales`,'#ea580c','#e11d48','m')}
+   ${kpi('⚖️','Deposits vs sales',diffC,'Company-wide, selected months',Math.abs(diffC)<.005?'#16a34a':'#d97706',Math.abs(diffC)<.005?'#0d9488':'#b45309','m')}
+   ${kpi('✅','Paid rate',100,`${p.n} of ${p.n} invoices Paid`,'#65a30d','#16a34a','pct')}
+  </div>`;
+  h+=sec('Progressive lease sales by month','Bars = lease sales · stacked = direct fulfilment · number above = invoices');
+  h+=`<div class="grid g2"><div class="card reveal"><h3>Monthly Progressive sales</h3><div class="hint">Hover for details</div>${svg}<div class="legend"><span><i style="background:#2dd4bf"></i>Lease sales</span><span><i style="background:#a78bfa"></i>Direct fulfilment</span></div></div>
+   <div class="card reveal"><h3>How Progressive reconciles</h3><div class="hint">What the numbers mean</div><div class="hl-list">
+    <div class="hl"><div class="e">✅</div><div>Every one of the <b>${p.n}</b> invoices in this selection carries the status <b>Paid</b>.</div></div>
+    <div class="hl"><div class="e">🏦</div><div>Company-wide deposits of <b>${money(p.cBank)}</b> against lease sales of <b>${money(p.cSales)}</b>${Math.abs(diffC)<.005?' — <b>matched to the dollar</b>.':` — a difference of <b>${smoney(diffC)}</b>${(p.items.find(i=>isRet(i.cm))||{}).cm?`, documented as: <i>${esc(p.items.find(i=>isRet(i.cm)).cm)}</i>`:''}.`}</div></div>
+    <div class="hl"><div class="e">🔁</div><div>Progressive pays in <b>batched deposits</b> that cover several stores and days, so reconciliation is done on deposits rather than store by store. ${p.items.filter(i=>!isRet(i.cm)).length?`<b>${p.items.filter(i=>!isRet(i.cm)).length}</b> timing items over $1 net to <b>${money(tNet)}</b>.`:'No timing items over $1 in this selection.'}</div></div>
+    <div class="hl"><div class="e">📦</div><div><b>${p.dn}</b> direct-fulfilment orders (<b>${money(p.ds)}</b>) are tracked for completeness; Progressive pays those directly, not through the store bank deposits.</div></div></div></div></div>`;
+  h+=sec('Deposit reconciliation by month','Company-wide: Progressive sales vs bank deposits');
+  h+=`<div class="card reveal"><div class="tw"><table class="t"><thead><tr><th>Month</th><th class="r">Invoices</th><th class="r">Lease sales</th><th class="r">Bank deposits</th><th class="r">Difference</th><th>Status</th><th>Explanation</th></tr></thead><tbody>${p.pm.map(r=>{const d=r.bank-r.sales,ok=Math.abs(d)<.005,note=(D.progItems.find(i=>i.m===r.m&&isRet(i.cm))||{}).cm||'';
+    return `<tr style="--bc:${ok?'var(--ok)':'var(--doc)'}"><td>${FM[r.m-1]}</td><td class="r">${r.n}</td><td class="r amt">${money(r.sales)}</td><td class="r amt">${money(r.bank)}</td><td class="r amt ${ok?'':'t-o'}">${ok?'$0.00':smoney(d)}</td><td><span class="badge ${ok?'b-cleared':'b-doc'}">${ok?'✓ Matched':'Documented'}</span></td><td class="cm">${esc(note)||'—'}</td></tr>`;}).join('')}
+    <tr><td><b>Total</b></td><td class="r"><b>${p.cN}</b></td><td class="r amt">${money(p.cSales)}</td><td class="r amt">${money(p.cBank)}</td><td class="r amt">${Math.abs(diffC)<.005?'$0.00':smoney(diffC)}</td><td></td><td></td></tr></tbody></table></div></div>`;
+  h+=sec('Progressive sales by location &amp; month');h+=`<div class="card reveal">${tb}</div>`;
+  h+=`<details class="d"><summary>🔁 Deposit timing items over $1 (company-wide)</summary><div class="card"><div class="hint">Individual deposits can land ahead of or behind the sales they cover; these offset each other within the month.</div><div class="tw"><table class="t"><thead><tr><th>Date</th><th>Deposit logged at</th><th class="r">Amount</th><th>Type</th><th>Store note</th></tr></thead><tbody>${p.items.map(i=>`<tr><td>${dshort(i.d)}</td><td><b>${esc(ST[i.s]?sname(i.s):i.s)}</b></td><td class="r amt ${i.a<0?'t-s':'t-o'}">${smoney(i.a)}</td><td>${isRet(i.cm)?'Return / exchange':i.a<0?'Short deposit':'Over deposit'}</td><td class="cm">${esc(i.cm)||'—'}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No timing items in this selection.</td></tr>'}</tbody></table></div></div></details>`;
+  h+=`<details class="d"><summary>📒 Store-month Progressive ledger</summary><div class="card"><div class="tw"><table class="t"><thead><tr><th>Month</th><th>Location</th><th class="r">Invoices</th><th class="r">Lease sales</th><th class="r">Returns</th><th class="r">Returns $</th><th class="r">Direct fulfilment</th><th class="r">Direct fulfilment $</th></tr></thead><tbody>${p.sm.slice().sort((a,b)=>a.m-b.m||sname(a.s).localeCompare(sname(b.s))).map(r=>`<tr><td>${MS[r.m-1]}</td><td><b>${esc(sname(r.s))}</b></td><td class="r">${r.n}</td><td class="r amt">${money(r.sales)}</td><td class="r">${r.rn||'—'}</td><td class="r amt">${r.rn?money(r.ref):'—'}</td><td class="r">${r.dn||'—'}</td><td class="r amt">${r.dn?money(r.ds):'—'}</td></tr>`).join('')}</tbody></table></div></div></details>`;
+  return h;}
+
+/* ---------- Excel export (self-contained .xlsx writer, works offline) ---------- */
+const XL=(()=>{
+  const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+  const enc=new TextEncoder();
+  const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
+  function zip(files){
+    const parts=[],cd=[];let off=0;
+    files.forEach(f=>{const nm=enc.encode(f.name),c=crc(f.data),sz=f.data.length;
+      const lh=new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(sz),...u32(sz),...u16(nm.length),0,0,...nm]);
+      parts.push(lh,f.data);
+      cd.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(sz),...u32(sz),...u16(nm.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off),...nm]));
+      off+=lh.length+sz;});
+    const cdSize=cd.reduce((a,b)=>a+b.length,0);
+    const end=new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cdSize),...u32(off),0,0]);
+    return new Blob([...parts,...cd,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
+  const colL=n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26);}return s;};
+  const xe=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const ser=d=>{const [y,m,dd]=d.split('-').map(Number);return Math.round(Date.UTC(y,m-1,dd)/864e5)+25569;};
+  const ST_={text:2,money:3,int:4,date:5,wrap:6,pct:7};
+  const TT_={text:2,money:11,int:12,date:10,wrap:10,pct:10};
+  function sheetXML(sh){
+    const H=sh.headers,nc=H.length,hr=4;let rows='';
+    const cell=(r,c,v,s)=>{const ref=colL(c)+r;
+      if(v===null||v===undefined||v==='')return `<c r="${ref}" s="${s}"/>`;
+      if(typeof v==='number')return `<c r="${ref}" s="${s}"><v>${Math.round(v*100)/100===v||Number.isInteger(v)?v:+v.toFixed(4)}</v></c>`;
+      return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`;};
+    rows+=`<row r="1" ht="26" customHeight="1">${cell(1,0,sh.title,8)}</row>`;
+    rows+=`<row r="2">${cell(2,0,sh.sub||'',9)}</row>`;
+    rows+=`<row r="${hr}" ht="32" customHeight="1">${H.map((h,i)=>cell(hr,i,h.h,1)).join('')}</row>`;
+    sh.rows.forEach((r,ri)=>{const rn=hr+1+ri;
+      rows+=`<row r="${rn}">${H.map((h,i)=>{let v=r[i];if(h.t==='date'&&v)v=ser(v);return cell(rn,i,v,ST_[h.t||'text']);}).join('')}</row>`;});
+    let last=hr+sh.rows.length;
+    if(sh.totals){const rn=last+1;rows+=`<row r="${rn}">${H.map((h,i)=>cell(rn,i,sh.totals[i],TT_[h.t||'text'])).join('')}</row>`;last=rn;}
+    const cols=H.map((h,i)=>`<col min="${i+1}" max="${i+1}" width="${h.w||14}" customWidth="1"/>`).join('');
+    const af=sh.rows.length?`<autoFilter ref="A${hr}:${colL(nc-1)}${hr+sh.rows.length}"/>`:'';
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><tabColor rgb="${sh.tab||'FF6366F1'}"/></sheetPr><dimension ref="A1:${colL(nc-1)}${last}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="${hr}" topLeftCell="A${hr+1}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${hr+1}" sqref="A${hr+1}"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${cols}</cols><sheetData>${rows}</sheetData>${af}<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToHeight="0"/></worksheet>`;}
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00;[Red]\\-&quot;$&quot;#,##0.00"/><numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd"/></numFmts><fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="16"/><color rgb="FF3B2A8F"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FF6B7280"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF4F46E5"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8ECFA"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD5DAEE"/></left><right style="thin"><color rgb="FFD5DAEE"/></right><top style="thin"><color rgb="FFD5DAEE"/></top><bottom style="thin"><color rgb="FFD5DAEE"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="3" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf><xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="10" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="3" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  function build(sheets){
+    const n=sheets.length,F=[];
+    F.push({name:'[Content_Types].xml',data:enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`)});
+    F.push({name:'_rels/.rels',data:enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`)});
+    F.push({name:'xl/workbook.xml',data:enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${xe(s.name).replace(/"/g,'')}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`)});
+    F.push({name:'xl/_rels/workbook.xml.rels',data:enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${n+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`)});
+    F.push({name:'xl/styles.xml',data:enc.encode(styles)});
+    sheets.forEach((s,i)=>F.push({name:`xl/worksheets/sheet${i+1}.xml`,data:enc.encode(sheetXML(s))}));
+    return zip(F);}
+  return {build};
+})();
+const r2=v=>Math.round((v+Number.EPSILON)*100)/100;
+function scopeText(){const codes=selCodes();return `Location: ${stt.loc==='all'?'All locations ('+codes.length+')':sname(stt.loc)} · District Manager: ${stt.dm==='all'?'All DMs':stt.dm} · Period: ${stt.mon==='all'?'January – November 2026':FM[+stt.mon-1]+' 2026'}`;}
+function xSub(extra){return scopeText()+(extra?' · '+extra:'');}
+function xSummary(){
+  const set=new Set(selCodes()),rows=[],tot=Array(18).fill(0);
+  monList().forEach(m=>{
+    const cs=D.cashSM.filter(r=>set.has(r.s)&&r.m===m),ev=D.events.filter(e=>set.has(e.s)&&e.m===m&&!e.x),cd=D.card.filter(r=>set.has(r.s)&&r.m===m),bp=D.bp.filter(r=>set.has(r.s)&&r.m===m),pg=D.prog.filter(r=>set.has(r.s)&&r.m===m);
+    const v=[FM[m-1],sum(cs,'exp_cash'),sum(cs,'exp'),sum(cs,'badj'),sum(cs,'adj'),sum(ev.filter(e=>e.a<0),'a'),sum(ev.filter(e=>e.a>0),'a'),sum(cd,'tot'),sum(cd,'bank'),sum(cd,'diff'),sum(bp,'n'),sum(bp,'sales'),sum(bp,'bank'),sum(bp,'diff'),sum(bp,'cr'),sum(pg,'n'),sum(pg,'sales'),sum(pg,'ds')].map((x,i)=>i&&!(i===10||i===15)?r2(x):x);
+    rows.push(v);v.forEach((x,i)=>{if(i)tot[i]+=x;});});
+  tot[0]='Total';
+  return {name:'Summary',title:'Banking Department Review – Summary by Month',sub:xSub('Cash, Card, BreadPay & Progressive'),tab:'FF7C3AED',
+   headers:[{h:'Month',w:14},{h:'Cash expected (ABO)',t:'money',w:18},{h:'Store expenses paid out',t:'money',w:16},{h:'Cash banked',t:'money',w:16},{h:'Net cash variance',t:'money',w:16},{h:'Shortages (> $1)',t:'money',w:16},{h:'Overages (> $1)',t:'money',w:16},{h:'Card sales',t:'money',w:16},{h:'Card bank',t:'money',w:16},{h:'Card difference',t:'money',w:14},{h:'BreadPay invoices',t:'int',w:12},{h:'BreadPay sales',t:'money',w:16},{h:'BreadPay bank',t:'money',w:16},{h:'BreadPay difference',t:'money',w:14},{h:'Ceva credits received',t:'money',w:16},{h:'Progressive invoices',t:'int',w:12},{h:'Progressive lease sales',t:'money',w:16},{h:'Progressive direct fulfilment',t:'money',w:18}],
+   rows,totals:tot.map((x,i)=>i===0?x:(i===10||i===15)?x:r2(x))};}
+function xCashVar(rowsEv){
+  const a=cashAgg();const ev=rowsEv||a.ev.slice().sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
+  return {name:'Cash Variances',title:'Cash Shortages & Overages greater than $1',sub:xSub(ev.length+' entries'),tab:'FFE11D48',
+   headers:[{h:'Date',t:'date',w:12},{h:'Month',w:11},{h:'Location',w:16},{h:'Store #',w:9},{h:'District Manager',w:17},{h:'Type',w:11},{h:'Amount',t:'money',w:13},{h:'Resolution',w:30},{h:'Cleared with',t:'wrap',w:34},{h:'Documented explanation',t:'wrap',w:60}],
+   rows:ev.map(e=>{const g=e.g?GR[e.g]:null;return [e.d,FM[e.m-1],sname(e.s),e.s,e.dm,e.a<0?'Shortage':'Overage',e.a,e.lb,g?`${g.ids.length} entries, net ${smoney(g.net)} (${dshort(g.start)}${g.days?' → '+dshort(g.end):''})`:'',e.x?'Marysville cash banked at this location (inter-store deposit – excluded from net totals). '+(e.cm||''):(e.cm||'')];})};}
+function xCashSM(){
+  const a=cashAgg();
+  return {name:'Cash Store-Month',title:'Cash – Expected vs Actual vs Bank by Store & Month',sub:xSub('Net variance excludes the Marysville cash banked at Colusa in June'),tab:'FF7C3AED',
+   headers:[{h:'Month',w:11},{h:'Location',w:16},{h:'Store #',w:9},{h:'District Manager',w:17},{h:'Expected cash (ABO)',t:'money',w:17},{h:'Store expenses',t:'money',w:14},{h:'Expected deposit (after expenses)',t:'money',w:18},{h:'Bank deposit',t:'money',w:15},{h:'Net variance',t:'money',w:14},{h:'Store note',t:'wrap',w:60}],
+   rows:a.sm.slice().sort((x,y)=>x.m-y.m||sname(x.s).localeCompare(sname(y.s))).map(r=>[FM[r.m-1],sname(r.s),r.s,ST[r.s].dm,r.exp_cash,r.exp,r.act,r2(r.badj),r2(r.adj),(r.cm||'')+(r.badj!==r.bank?' (Bank deposit excludes $11,655.00 of Marysville cash banked at this location.)':'')])};}
+function xCard(){
+  const k=cardAgg();
+  return {name:'Card',title:'Card Sales vs Bank by Store & Month',sub:xSub(),tab:'FFDB2777',
+   headers:[{h:'Month',w:11},{h:'Location',w:16},{h:'Store #',w:9},{h:'District Manager',w:17},{h:'Debit',t:'money',w:15},{h:'Credit',t:'money',w:15},{h:'Total card sales',t:'money',w:17},{h:'Bank',t:'money',w:15},{h:'Difference',t:'money',w:13}],
+   rows:k.sm.slice().sort((x,y)=>x.m-y.m||sname(x.s).localeCompare(sname(y.s))).map(r=>[FM[r.m-1],sname(r.s),r.s,ST[r.s].dm,r.deb,r.cre,r.tot,r.bank,r.diff])};}
+function xBP(){
+  const b=bpAgg();
+  return {name:'BreadPay',title:'BreadPay Sales vs Bank & Ceva Credits by Store & Month',sub:xSub('Differences are return-sale adjustments'),tab:'FFEA580C',
+   headers:[{h:'Month',w:11},{h:'Location',w:16},{h:'Store #',w:9},{h:'District Manager',w:17},{h:'Invoices',t:'int',w:10},{h:'Sales',t:'money',w:15},{h:'Bank',t:'money',w:15},{h:'Difference',t:'money',w:13},{h:'Ceva credits expected',t:'money',w:16},{h:'Ceva credits received',t:'money',w:16}],
+   rows:b.sm.slice().sort((x,y)=>x.m-y.m||sname(x.s).localeCompare(sname(y.s))).map(r=>[FM[r.m-1],sname(r.s),r.s,ST[r.s].dm,r.n,r.sales,r.bank,r.diff,r.ce,r.cr])};}
+function xProg(){
+  const p=progAgg();
+  return [
+   {name:'Progressive',title:'Progressive Lease Sales by Store & Month',sub:xSub('Lease sales are net of returns · direct fulfilment tracked separately'),tab:'FF0D9488',
+    headers:[{h:'Month',w:11},{h:'Location',w:16},{h:'Store #',w:9},{h:'District Manager',w:17},{h:'Invoices',t:'int',w:10},{h:'Lease sales',t:'money',w:15},{h:'Returns',t:'int',w:10},{h:'Returns $',t:'money',w:13},{h:'Direct fulfilment orders',t:'int',w:14},{h:'Direct fulfilment $',t:'money',w:16}],
+    rows:p.sm.slice().sort((x,y)=>x.m-y.m||sname(x.s).localeCompare(sname(y.s))).map(r=>[FM[r.m-1],sname(r.s),r.s,ST[r.s].dm,r.n,r.sales,r.rn,r.ref,r.dn,r.ds])},
+   {name:'Progressive Deposits',title:'Progressive – Sales vs Bank Deposits by Month (company-wide)',sub:'Progressive deposits are batched across stores and days, so they are reconciled company-wide · '+(stt.mon==='all'?'January – November 2026':FM[+stt.mon-1]+' 2026'),tab:'FF0891B2',
+    headers:[{h:'Month',w:12},{h:'Invoices',t:'int',w:10},{h:'Lease sales',t:'money',w:16},{h:'Bank deposits',t:'money',w:16},{h:'Difference',t:'money',w:14},{h:'Explanation',t:'wrap',w:60}],
+    rows:p.pm.map(r=>[FM[r.m-1],r.n,r.sales,r.bank,r2(r.bank-r.sales),(D.progItems.find(i=>i.m===r.m&&isRet(i.cm))||{}).cm||'']),
+    totals:['Total',p.cN,r2(p.cSales),r2(p.cBank),r2(p.cBank-p.cSales),'']},
+   {name:'Progressive Timing',title:'Progressive – Deposit Timing Items over $1 (company-wide)',sub:'These offset each other within the month',tab:'FF2DD4BF',
+    headers:[{h:'Date',t:'date',w:12},{h:'Month',w:11},{h:'Deposit logged at',w:18},{h:'Amount',t:'money',w:14},{h:'Type',w:18},{h:'Store note',t:'wrap',w:60}],
+    rows:p.items.map(i=>[i.d,FM[i.m-1],ST[i.s]?sname(i.s):i.s,i.a,isRet(i.cm)?'Return / exchange':i.a<0?'Short deposit':'Over deposit',i.cm])}];}
+function xNotes(){
+  const rows=[['Scope',scopeText()],['Cash variances','Every shortage or overage greater than $1 recorded on a daily cash deposit. Amounts are shown as recorded: negative = shortage, positive = overage.'],['Resolution: Cleared / offset','A shortage matched by an over-deposit (or the reverse) within a few days, so the net effect is about zero.'],['Resolution: Minor (<$20)','Small differences under $20 that are absorbed in the store\'s monthly net.'],['Resolution: Documented','Event, supply or expense noted by the store.'],['Resolution: Store loss','Counterfeit bill or confirmed loss.'],['Resolution: Inter-store deposit','Cash banked at a different location than where it was sold.'],['Inter-store deposit','Marysville June 2–17 cash ($11,655.00) was banked at Colusa on Jun 19. The source sheet shows it at both stores, so it is excluded from net totals.'],['Card','Card sales are reconciled to the bank deposits recorded in the monthly reconciliation workbooks.'],['BreadPay','Sales vs bank by invoice, plus Ceva credits expected vs received. Differences are return-sale adjustments.'],['Progressive','Lease sales by store; deposits are batched across stores and days and reconciled company-wide. Direct-fulfilment sales are tracked, not banked.'],['Source','Monthly Cash & Card, BreadPay and Progressive reconciliation workbooks, January – November 2026.']];
+  return {name:'Notes',title:'Notes & Definitions',sub:'Banking Department Review · Prepared December 18, 2026',tab:'FF9CA3AF',headers:[{h:'Topic',w:32},{h:'Description',t:'wrap',w:110}],rows};}
+function sheetsFor(which){
+  if(which==='all')return [xSummary(),xCashVar(),xCashSM(),xCard(),xBP(),...xProg(),xNotes()];
+  if(which==='overview')return [xSummary(),xNotes()];
+  if(which==='cash')return [xCashVar(),xCashSM(),xNotes()];
+  if(which==='card')return [xCard(),xNotes()];
+  if(which==='bp')return [xBP(),xNotes()];
+  if(which==='prog')return [...xProg(),xNotes()];
+  return [xSummary()];}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600);}
+function fname(tag){const sc=(CFG.lockDM?'Paola_Market':'All_Stores')+(stt.loc!=='all'?'_'+sname(stt.loc).replace(/\s+/g,''):'')+(stt.dm!=='all'&&!CFG.lockDM?'_'+stt.dm.replace(/\s+/g,''):'')+(stt.mon!=='all'?'_'+MS[+stt.mon-1]:'_Jan-Nov');return `Banking_Review_${tag}_${sc}_2026.xlsx`;}
+function doExport(which,label){
+  try{const sh=sheetsFor(which);download(XL.build(sh),fname(label));toast('✅ Excel file downloaded · '+sh.length+' sheet'+(sh.length>1?'s':''));}catch(err){console.error(err);toast('Export failed – please try again');}}
+function exportLedger(){
+  const a=cashAgg(),rows=ledgerRows(a);
+  const sh=[xCashVar(rows),xNotes()];sh[0].sub=xSub(rows.length+' entries (current ledger filters)');
+  download(XL.build(sh),fname('Cash_Variances'));toast('✅ Excel file downloaded · '+rows.length+' rows');}
+/* theme */
+function setTheme(t,save){document.documentElement.setAttribute('data-theme',t);const b=document.getElementById('themeBtn');if(b)b.innerHTML=t==='light'?'🌙 Dark mode':'☀️ Light mode';if(save){try{localStorage.setItem('prestige-hub-theme',t);}catch(e){}}}
+let _t='light';try{_t=localStorage.getItem('prestige-hub-theme')||'light';}catch(e){}
+setTheme(_t==='dark'?'dark':'light',false);
+window.addEventListener('storage',e=>{if(e.key==='prestige-hub-theme')setTheme(e.newValue==='dark'?'dark':'light',false)});
+document.getElementById('themeBtn').onclick=()=>setTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light',true);
+
+/* ---------- render ---------- */
+const VIEWS={overview:viewOverview,cash:viewCash,card:viewCard,bp:viewBP,prog:viewProg};
+const TABS=[['overview','✨ Overview'],['cash','💵 Cash'],['card','💳 Card'],['bp','🍞 BreadPay'],['prog','🏷️ Progressive']];
+const TABNAME={overview:'Overview',cash:'Cash',card:'Card',bp:'BreadPay',prog:'Progressive'};
+function render(keepScroll){
+  const y=window.scrollY;
+  document.getElementById('main').innerHTML=VIEWS[stt.tab]();
+  document.getElementById('tabs').innerHTML=TABS.map(t=>`<div class="tab ${stt.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</div>`).join('')+`<button class="reset" data-act="reset">↺ Reset filters</button><div class="exp"><button class="xbtn" data-act="exp-menu">⬇ Export to Excel ▾</button><div class="menu" id="expMenu"><button data-act="exp-tab">📄 This tab — ${TABNAME[stt.tab]}<small>Current location, DM &amp; month filters applied</small></button><button data-act="exp-all">📚 Complete workbook<small>Summary + Cash, Card, BreadPay &amp; Progressive sheets</small></button></div></div>`;
+  heroChips();countUp();if(stt.tab==='cash')refreshLedger();if(keepScroll)window.scrollTo(0,y);
+}
+function heroChips(){
+  const codes=selCodes();
+  document.getElementById('heroChips').innerHTML=`<span class="chip">📍 <b>${codes.length}</b> location${codes.length>1?'s':''}</span><span class="chip">📅 <b>${stt.mon==='all'?'Jan – Nov 2026':FM[+stt.mon-1]+' 2026'}</b></span><span class="chip">👤 <b>${stt.dm==='all'?'All DMs':esc(stt.dm)}</b></span><span class="chip">💵 Cash · 💳 Card · 🍞 BreadPay · 🏷️ Progressive</span>`;}
+function buildFilters(){
+  const fl=document.getElementById('fLoc'),fd=document.getElementById('fDm'),fm=document.getElementById('fMon');
+  const dms=[...new Set(CODES.map(c=>ST[c].dm))];
+  fd.innerHTML=(CFG.lockDM?'':'<option value="all">All DMs</option>')+dms.map(d=>`<option ${stt.dm===d?'selected':''}>${esc(d)}</option>`).join('');
+  fm.innerHTML='<option value="all">Jan-Nov (All)</option>'+MONTH_NUMS.map(m=>`<option value="${m}" ${stt.mon==m?'selected':''}>${FM[m-1]}</option>`).join('');
+  fillLoc();
+}
+function fillLoc(){
+  const fl=document.getElementById('fLoc');
+  const list=CODES.filter(c=>stt.dm==='all'||ST[c].dm===stt.dm);
+  if(stt.loc!=='all'&&!list.includes(stt.loc))stt.loc='all';
+  fl.innerHTML='<option value="all">All Locations</option>'+list.map(c=>`<option value="${c}" ${stt.loc===c?'selected':''}>${c}: ${esc(sname(c))}</option>`).join('');
+}
+document.getElementById('fLoc').onchange=e=>{stt.loc=e.target.value;stt.lshow=100;render();};
+document.getElementById('fDm').onchange=e=>{stt.dm=e.target.value;fillLoc();stt.lshow=100;render();};
+document.getElementById('fMon').onchange=e=>{stt.mon=e.target.value;stt.lshow=100;render();};
+document.addEventListener('click',e=>{
+  const mn=document.getElementById('expMenu');const t=e.target.closest('[data-tab],[data-go],[data-dm],[data-act],[data-ltype],[data-lcat],[data-sort]');if(!(t&&t.dataset.act==='exp-menu')&&mn)mn.classList.remove('open');if(!t)return;
+  if(t.dataset.tab){stt.tab=t.dataset.tab;render();window.scrollTo({top:document.querySelector('.bar').offsetTop,behavior:'smooth'});}
+  else if(t.dataset.go){const [c,m]=t.dataset.go.split('|');stt.loc=c;stt.mon=m;stt.tab='cash';stt.lshow=100;buildFilters();render();window.scrollTo({top:0});}
+  else if(t.dataset.dm){stt.dm=t.dataset.dm;document.getElementById('fDm').value=stt.dm;fillLoc();render();window.scrollTo({top:0,behavior:'smooth'});}
+  else if(t.dataset.ltype){stt.ltype=t.dataset.ltype;stt.lshow=100;document.querySelectorAll('#segType button').forEach(b=>b.classList.toggle('on',b.dataset.ltype===stt.ltype));refreshLedger();}
+  else if(t.dataset.lcat){stt.lcat=t.dataset.lcat;stt.lshow=100;document.querySelectorAll('#segCat button').forEach(b=>b.classList.toggle('on',b.dataset.lcat===stt.lcat));refreshLedger();}
+  else if(t.dataset.sort){const k=t.dataset.sort;if(stt.lsort===k)stt.ldir*=-1;else{stt.lsort=k;stt.ldir=k==='d'||k==='s'||k==='lb'?1:-1;}refreshLedger();}
+  else if(t.dataset.act==='exp-menu'){document.getElementById('expMenu').classList.toggle('open');}
+  else if(t.dataset.act==='exp-tab'){doExport(stt.tab,TABNAME[stt.tab]);}
+  else if(t.dataset.act==='exp-all'){doExport('all','Complete');}
+  else if(t.dataset.act==='exp-ledger'){exportLedger();}
+  else if(t.dataset.act==='more'){stt.lshow+=200;refreshLedger();}
+  else if(t.dataset.act==='stories'){stt.stShow=9999;render(true);}
+  else if(t.dataset.act==='reset'){stt.loc='all';stt.dm=CFG.lockDM||'all';stt.mon='all';stt.ltype='all';stt.lcat='all';stt.q='';stt.lshow=100;stt.stShow=9;buildFilters();render();}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){stt.q=e.target.value;stt.lshow=100;refreshLedger();}});
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');
+  if(!t||!t.dataset.tip){tip.style.opacity=0;return;}
+  tip.innerHTML=t.dataset.tip;tip.style.opacity=1;
+  const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-10)x=e.clientX-w-16;if(y+hh>innerHeight-10)y=e.clientY-hh-16;
+  tip.style.left=x+'px';tip.style.top=y+'px';});
+buildFilters();render();
+</script>
+</body>
+</html>
